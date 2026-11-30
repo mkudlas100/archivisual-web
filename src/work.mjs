@@ -1,10 +1,12 @@
-// Vygenerováno z podkladů Foto (tools/projects.json). Fotky ve složce photos/.
+// Vygenerováno z podkladů Foto (tools/projects.json) a z Q:\PORTFOLIO (AI postprodukce má přednost). Fotky ve složce photos/.
 export const PROJECTS = [
 {
 "id": "2018_BogleArchitects_Ichtys",
 "t": "Ichtys",
 "k": "Bogle Architects",
-"y": 2018
+"y": 2018,
+"slug": "ichtys",
+"desc": "Prosklená věž nad zeleným vnitroblokem. Západ slunce rozsvítí fasádu do zlatova, mezi budovami se vine park s cestičkami a z výšky je vidět celé město."
 },
 {
 "id": "2018_BogleArchitects_Majak",
@@ -64,13 +66,17 @@ export const PROJECTS = [
 "id": "2020_Archivisual_Lihovarska",
 "t": "Lihovarská",
 "k": "",
-"y": 2020
+"y": 2020,
+"slug": "lihovarska",
+"desc": "Cihlová fasáda s ocelovým mostkem mezi domy připomíná industriální minulost místa. Venku měkké odpolední světlo, uvnitř světlé byty a recepce s graffiti."
 },
 {
 "id": "2020_BogleArchitects_ExchangeHouse",
 "t": "Exchange House",
 "k": "Bogle Architects",
-"y": 2020
+"y": 2020,
+"slug": "exchange-house",
+"desc": "Štíhlá rezidenční věž v podvečerním světle. Ulice je ještě modrá, nebe se barví do růžova a v oknech se začínají rozsvěcet byty."
 },
 {
 "id": "2020_BogleArchitects_Lucron",
@@ -152,7 +158,9 @@ export const PROJECTS = [
 "id": "2022_OKPyrus_Stodola",
 "t": "Roubenka Stodola",
 "k": "OK Pyrus",
-"y": 2022
+"y": 2022,
+"slug": "roubenka-stodola",
+"desc": "Dřevěná stodola předělaná na bydlení. Léto v trávě, zima pod sněhem s dětmi na sáňkách a uvnitř teplý interiér se dřevem a velkými okny."
 },
 {
 "id": "2022_OKPyrus_VelkaBystrice",
@@ -178,7 +186,9 @@ export const PROJECTS = [
 "id": "2022_VGP_Leipzig",
 "t": "VGP Leipzig",
 "k": "VGP",
-"y": 2022
+"y": 2022,
+"slug": "vgp-leipzig",
+"desc": "Logistický park mezi poli a jezery u Lipska. Letecké záběry ukazují haly se solárními střechami v krajině a jejich napojení na dálnici."
 },
 {
 "id": "2022_VGP_Loures",
@@ -418,7 +428,9 @@ export const PROJECTS = [
 "id": "2025_VGP_Velizy",
 "t": "VGP Vélizy",
 "k": "VGP",
-"y": 2025
+"y": 2025,
+"slug": "vgp-velizy",
+"desc": "Průmyslový areál na okraji Paříže. Haly zasazené do lesa, nové příjezdy a zelené parkoviště, z výšky v širokém kontextu města."
 },
 {
 "id": "2025_VGP_Verona",
@@ -457,7 +469,6 @@ export const PROJECTS = [
 {
 "id": "2026_Arep_Ladvi",
 "t": "Kulturní dům Ládví",
-"slug": "kulturni-dum-ladvi",
 "desc": "Proměna náměstí před Kulturním domem Ládví. Stromy, pergola s popínavou zelení, fontána a dětské hřiště dělají z rozpáleného prostranství místo, kde se lidé rádi zastaví. Letní den, kavárenské stolky a hrající si děti.",
 "k": "AREP",
 "y": 2026
@@ -520,6 +531,8 @@ export const PROJECTS = [
 },
 {
 "id": "2026_PDS_NoveDvory",
+"slug": "nove-dvory",
+"desc": "Nová městská čtvrť v zimním podvečeru. Mokrá dlažba odráží rozsvícené výlohy, cihlově červený dům s podloubím a lidé spěchající domů mezi holými stromy.",
 "t": "Nové Dvory",
 "k": "PDS",
 "y": 2026
@@ -528,13 +541,17 @@ export const PROJECTS = [
 "id": "2026_VGP_Bilbao",
 "t": "VGP Bilbao",
 "k": "VGP",
-"y": 2026
+"y": 2026,
+"slug": "vgp-bilbao",
+"desc": "Proměna přístavního areálu v Bilbau. Opravené cihlové budovy, nové haly u řeky a světlé interiéry s ocelovou konstrukcí pod modrou baskickou oblohou."
 },
 {
 "id": "2026_VGP_DesGraves",
 "t": "VGP Des Graves",
 "k": "VGP",
-"y": 2026
+"y": 2026,
+"slug": "vgp-des-graves",
+"desc": "Moderní logistický park s množstvím zeleně. Mezi halami jsou stromy a záhony, světlo je jasné a letní."
 },
 {
 "id": "2026_VGP_LeVerriere",
@@ -731,14 +748,6 @@ export const PHOTOS = [
 "top": true
 },
 {
-"f": "2022_OKPyrus_Stodola_EXT_02_v01",
-"p": "2022_OKPyrus_Stodola",
-"y": 2022,
-"k": "OK Pyrus",
-"c": "ext",
-"top": true
-},
-{
 "f": "2026_Archivisual_GymMoskevska_EXT_01_v01",
 "p": "2026_Archivisual_GymMoskevska",
 "y": 2026,
@@ -832,46 +841,6 @@ export const PHOTOS = [
 "y": 2026,
 "k": "",
 "c": "sch",
-"top": false
-},
-{
-"f": "2026_Archivisual_Zvonkova_EXT_01_v01",
-"p": "2026_Archivisual_Zvonkova",
-"y": 2026,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2026_Archivisual_Zvonkova_EXT_02_v01",
-"p": "2026_Archivisual_Zvonkova",
-"y": 2026,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2026_Archivisual_Zvonkova_EXT_03_v01",
-"p": "2026_Archivisual_Zvonkova",
-"y": 2026,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2026_Archivisual_Zvonkova_EXT_04_v01",
-"p": "2026_Archivisual_Zvonkova",
-"y": 2026,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2026_Archivisual_Zvonkova_EXT_05_v01",
-"p": "2026_Archivisual_Zvonkova",
-"y": 2026,
-"k": "",
-"c": "ext",
 "top": false
 },
 {
@@ -1387,78 +1356,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2026_VGP_Bilbao_EXT_02_v01",
-"p": "2026_VGP_Bilbao",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_Bilbao_EXT_04_v01",
-"p": "2026_VGP_Bilbao",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_Bilbao_EXT_06_v01",
-"p": "2026_VGP_Bilbao",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_DesGraves_EXT_01_v01",
-"p": "2026_VGP_DesGraves",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_DesGraves_EXT_02_v01",
-"p": "2026_VGP_DesGraves",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_LeVerriere_EXT_05_v01",
-"p": "2026_VGP_LeVerriere",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_LeVerriere_EXT_07_v01",
-"p": "2026_VGP_LeVerriere",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_LeVerriere_EXT_08_v01",
-"p": "2026_VGP_LeVerriere",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2026_VGP_LeVerriere_EXT_10_v01",
-"p": "2026_VGP_LeVerriere",
-"y": 2026,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
 "f": "2026_VGP_Mannsworth_EXT_03_v01",
 "p": "2026_VGP_Mannsworth",
 "y": 2026,
@@ -1899,22 +1796,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2025_VGP_Velizy_EXT_02_v01",
-"p": "2025_VGP_Velizy",
-"y": 2025,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2025_VGP_Velizy_EXT_03_v01",
-"p": "2025_VGP_Velizy",
-"y": 2025,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
 "f": "2025_VGP_Verona_EXT_03_v01",
 "p": "2025_VGP_Verona",
 "y": 2025,
@@ -1992,78 +1873,6 @@ export const PHOTOS = [
 "y": 2024,
 "k": "",
 "c": "prod",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_01_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_02_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_03_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_04_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_05_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_06_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_07_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_08_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2024_Archivisual_Jinonice_EXT_09_v01",
-"p": "2024_Archivisual_Jinonice",
-"y": 2024,
-"k": "",
-"c": "ext",
 "top": false
 },
 {
@@ -2595,46 +2404,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2023_Archivisual_Scenografie_EXT_01_v01",
-"p": "2023_Archivisual_Scenografie",
-"y": 2023,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2023_Archivisual_Scenografie_EXT_04_v01",
-"p": "2023_Archivisual_Scenografie",
-"y": 2023,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2023_Archivisual_Scenografie_EXT_06_v01",
-"p": "2023_Archivisual_Scenografie",
-"y": 2023,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2023_Archivisual_Scenografie_EXT_07_v01",
-"p": "2023_Archivisual_Scenografie",
-"y": 2023,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2023_Archivisual_Scenografie_EXT_09_v02",
-"p": "2023_Archivisual_Scenografie",
-"y": 2023,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
 "f": "2023_VGP_Rouen_EXT_17_v02",
 "p": "2023_VGP_Rouen",
 "y": 2023,
@@ -2691,48 +2460,8 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2022_VGP_Erfurt3_EXT_02_v01",
-"p": "2022_VGP_Erfurt3",
-"y": 2022,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2022_VGP_Erfurt3_EXT_05_v01",
-"p": "2022_VGP_Erfurt3",
-"y": 2022,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2022_VGP_Erfurt3_EXT_06_v01",
-"p": "2022_VGP_Erfurt3",
-"y": 2022,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2022_VGP_Erfurt3_EXT_07_v01",
-"p": "2022_VGP_Erfurt3",
-"y": 2022,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
 "f": "2022_VGP_Koblenz_EXT_02_v01",
 "p": "2022_VGP_Koblenz",
-"y": 2022,
-"k": "VGP",
-"c": "ind",
-"top": false
-},
-{
-"f": "2022_VGP_Leipzig_EXT_02_v01",
-"p": "2022_VGP_Leipzig",
 "y": 2022,
 "k": "VGP",
 "c": "ind",
@@ -2816,22 +2545,6 @@ export const PHOTOS = [
 "y": 2020,
 "k": "",
 "c": "exp",
-"top": false
-},
-{
-"f": "2020_Archivisual_Lihovarska_EXT_09_v01",
-"p": "2020_Archivisual_Lihovarska",
-"y": 2020,
-"k": "",
-"c": "ext",
-"top": false
-},
-{
-"f": "2020_BogleArchitects_ExchangeHouse_EXT_02_v01",
-"p": "2020_BogleArchitects_ExchangeHouse",
-"y": 2020,
-"k": "Bogle Architects",
-"c": "ext",
 "top": false
 },
 {
@@ -2979,22 +2692,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2018_BogleArchitects_Ichtys_EXT_01_v01",
-"p": "2018_BogleArchitects_Ichtys",
-"y": 2018,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
-"f": "2018_BogleArchitects_Ichtys_EXT_02_v01",
-"p": "2018_BogleArchitects_Ichtys",
-"y": 2018,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
 "f": "2018_BogleArchitects_Majak_INT_03_v01",
 "p": "2018_BogleArchitects_Majak",
 "y": 2018,
@@ -3032,6 +2729,838 @@ export const PHOTOS = [
 "y": null,
 "k": "Bogle Architects",
 "c": "air",
+"top": false
+},
+{
+"f": "2018_BogleArchitects_Ichtys_EXT_01",
+"p": "2018_BogleArchitects_Ichtys",
+"y": 2018,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2018_BogleArchitects_Ichtys_EXT_02_ai",
+"p": "2018_BogleArchitects_Ichtys",
+"y": 2018,
+"k": "Bogle Architects",
+"c": "ext",
+"top": true
+},
+{
+"f": "2018_BogleArchitects_Ichtys_EXT_03",
+"p": "2018_BogleArchitects_Ichtys",
+"y": 2018,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2018_BogleArchitects_Ichtys_INT_01",
+"p": "2018_BogleArchitects_Ichtys",
+"y": 2018,
+"k": "Bogle Architects",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_01",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_02",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_03",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_04_ai",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_05",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_06",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_07",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_08",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_EXT_09",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_INT_01",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_INT_02",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_Archivisual_Lihovarska_INT_03",
+"p": "2020_Archivisual_Lihovarska",
+"y": 2020,
+"k": "",
+"c": "int",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_EXT_01",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_EXT_02_ai",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": true
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_EXT_03",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_EXT_04",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_EXT_05",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_ExchangeHouse_INT_01",
+"p": "2020_BogleArchitects_ExchangeHouse",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "int",
+"top": false
+},
+{
+"f": "2022_OKPyrus_Stodola_EXT_01",
+"p": "2022_OKPyrus_Stodola",
+"y": 2022,
+"k": "OK Pyrus",
+"c": "ext",
+"top": false
+},
+{
+"f": "2022_OKPyrus_Stodola_EXT_02_ai",
+"p": "2022_OKPyrus_Stodola",
+"y": 2022,
+"k": "OK Pyrus",
+"c": "ext",
+"top": true
+},
+{
+"f": "2022_OKPyrus_Stodola_INT_01",
+"p": "2022_OKPyrus_Stodola",
+"y": 2022,
+"k": "OK Pyrus",
+"c": "int",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_01",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_02",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_03",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_04",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_05",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_06",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2022_VGP_Erfurt3_EXT_07",
+"p": "2022_VGP_Erfurt3",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Leipzig_EXT_01",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Leipzig_EXT_02",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2022_VGP_Leipzig_EXT_03",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Leipzig_EXT_04",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Leipzig_EXT_05",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2022_VGP_Leipzig_EXT_06",
+"p": "2022_VGP_Leipzig",
+"y": 2022,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_01_ai",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_02",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_03",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_04",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_05",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_06",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_07",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_08",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_Scenografie_EXT_09_ai",
+"p": "2023_Archivisual_Scenografie",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2025_VGP_Velizy_EXT_01",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_02",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_03",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2025_VGP_Velizy_EXT_04",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_05",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_06",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_07",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2025_VGP_Velizy_EXT_08",
+"p": "2025_VGP_Velizy",
+"y": 2025,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_Archivisual_Zvonkova_EXT_01",
+"p": "2026_Archivisual_Zvonkova",
+"y": 2026,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2026_Archivisual_Zvonkova_EXT_02",
+"p": "2026_Archivisual_Zvonkova",
+"y": 2026,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2026_Archivisual_Zvonkova_EXT_03",
+"p": "2026_Archivisual_Zvonkova",
+"y": 2026,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2026_Archivisual_Zvonkova_EXT_04",
+"p": "2026_Archivisual_Zvonkova",
+"y": 2026,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2026_Archivisual_Zvonkova_EXT_05",
+"p": "2026_Archivisual_Zvonkova",
+"y": 2026,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2026_VGP_Bilbao_EXT_01",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_02",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2026_VGP_Bilbao_EXT_03",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_04",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_05",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_06",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_07",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_08",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_09",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_10",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_11",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_12",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_Bilbao_EXT_13",
+"p": "2026_VGP_Bilbao",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_01",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_02",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2026_VGP_DesGraves_EXT_03",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_04",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_05",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_06",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_07",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_08",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_DesGraves_EXT_09",
+"p": "2026_VGP_DesGraves",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_01",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_02",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_03",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_04",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_05",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_06",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_07",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_08",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": true
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_09",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_10",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_11",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_12",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2026_VGP_LeVerriere_EXT_19",
+"p": "2026_VGP_LeVerriere",
+"y": 2026,
+"k": "VGP",
+"c": "ind",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_01_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_02_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_03_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_04_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_05_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_06",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_07_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_08_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
+"top": false
+},
+{
+"f": "2024_Archivisual_Jinonice_EXT_09_ai",
+"p": "2024_Archivisual_Jinonice",
+"y": 2024,
+"k": "",
+"c": "ext",
 "top": false
 }
 ];

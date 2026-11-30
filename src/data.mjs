@@ -56,6 +56,12 @@ export const EXTRA = { 3: { id: "letecke", items: spread(ALL.filter(w => w.c ===
 
 // úvodní prolínačka: vybrané záběry z top 10
 const pick = f => WORK.findIndex(w => w.f.startsWith(f));
+// Galerie na úvodu: titulní fotky projektů ze složky Foto/top 10, karta vede na celý projekt.
+export const COVERS = ["2026_Oikoi_Barrandov_EXT_08", "2026_LivingSolutions_Kosicka_INT_01", "2026_JKH_NaLukach_EXT_02", "2024_Archivisual_Jinonice_EXT_05_ai", "2025_Corradini_Milano_INT_07", "2024_Archum_Nymburk_EXT_11_v02",
+  "2026_VGP_Bilbao_EXT_02", "2026_Oikoi_Kreslice_EXT_02", "2026_LivingSolutions_Vinohrady_INT_02", "2024_Krupa_Smolnice_EXT_06", "2020_BogleArchitects_ExchangeHouse_EXT_02_ai", "2023_Archivisual_CarneaInterior_INT_29",
+  "2025_Archum_VRT_EXT_03_v03", "2026_VGP_LeVerriere_EXT_08", "2026_Archivisual_Zvonkova_EXT_05", "2020_Archivisual_Lihovarska_EXT_04_ai", "2025_Archum_CimiceDrahan_EXT_01_v03", "2023_Archivisual_Scenografie_EXT_09_ai",
+  "2025_VGP_Velizy_EXT_03", "2022_OKPyrus_Stodola_EXT_02_ai", "2026_Krupa_KlinikaZasov_EXT_03_v02", "2018_BogleArchitects_Ichtys_EXT_02_ai", "2022_VGP_Erfurt3_EXT_06", "2025_Krupa_Zbuzany_EXT_05",
+  "2026_VGP_DesGraves_EXT_02", "2026_PDS_NoveDvory_EXT_01", "2022_VGP_Leipzig_EXT_02"].map(f => { const i = pick(f); if (i < 0) throw new Error("Chybí titulní fotka " + f); return i; });
 export const HERO = ["2026_Oikoi_Barrandov_EXT_08", "2026_Oikoi_Kreslice_EXT_05", "2026_JKH_NaLukach_EXT_02", "2025_Archum_VRT_EXT_03_v03", "2024_Krupa_Smolnice_EXT_05"].map(pick).filter(i => i >= 0);
 
 export const SERVICES = [

@@ -2,7 +2,7 @@
 // Na Vercelu si skript stáhne fotky ze současného úložiště (becdn) a uloží je k webu.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SITE, CATS, WORK, MAIN, HOME_N, EXTRA, HERO, SERVICES, CLIENTS, TESTIMONIALS, PROJECT_PAGES } from "./src/data.mjs";
+import { SITE, CATS, WORK, MAIN, HOME_N, EXTRA, HERO, COVERS, SERVICES, CLIENTS, TESTIMONIALS, PROJECT_PAGES } from "./src/data.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { OLD_POSTS } from "./src/posts-old.mjs";
 import { NEW_POSTS } from "./src/posts-new.mjs";
@@ -193,12 +193,12 @@ function contact() {
 }
 
 /* ---------- komponenty ---------- */
-const card = (w, i, extra) => `<figure class="card" tabindex="0" data-c="${w.c}" data-i="${i}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}">
+const card = (w, i, extra, count) => `<figure class="card" tabindex="0" data-c="${w.c}" data-i="${i}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}">
   <div class="ph">${w.p.slug ? `<div class="acts"><button type="button" class="a-prev">Náhled</button><a href="${pUrl(w.p)}">Celý projekt</a></div>` : ""}${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", vizualizace pro " + w.k : ", 3D vizualizace") + (w.y ? ", " + w.y : ""), { sizes: WHITE ? "(max-width:700px) 100vw, 34vw" : "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" })}</div>
-  <figcaption><b>${esc(w.t)}</b><span>${esc(meta(w) || CATS[w.c])}</span></figcaption>
+  <figcaption><b>${esc(w.t)}</b><span>${esc(meta(w) || CATS[w.c])}${count && w.p.slug ? ` · ${WORK.filter(x => x.p === w.p).length} vizualizací` : ""}</span></figcaption>
 </figure>`;
 const row = (w, i, extra) => `<div class="row" role="button" tabindex="0" data-c="${w.c}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-thumb="${thumb(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}"><span class="n">AV/${String(i + 1).padStart(3, "0")}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.k || "—")}</span><span class="muted">${CATS[w.c]}</span><span class="y">${w.y || ""}</span></div>`;
-function gallery(items, { more = 0, list = true, heading = "h2", title = "Práce" } = {}) {
+function gallery(items, { more = 0, list = true, heading = "h2", title = "Práce", count = false } = {}) {
   const counts = Object.keys(CATS).map(k => [k, items.filter(([w]) => w.c === k).length]).filter(([, n]) => n);
   return `<div data-gallery>
   <div class="work-head"><${heading}>${title}</${heading}>
@@ -207,7 +207,7 @@ function gallery(items, { more = 0, list = true, heading = "h2", title = "Práce
       ${list ? '<div class="views" role="group" aria-label="Zobrazení"><button class="chip" data-view="grid" aria-pressed="true">Mřížka</button><button class="chip" data-view="list" aria-pressed="false">Seznam</button></div>' : ""}
     </div>
   </div>
-  <div class="grid">${items.map(([w, i], k) => card(w, i, more && k >= more)).join("")}</div>
+  <div class="grid">${items.map(([w, i], k) => card(w, i, more && k >= more, count)).join("")}</div>
   ${list ? `<div class="list" hidden>${items.map(([w, i], k) => row(w, i, more && k >= more)).join("")}</div>` : ""}
   ${more ? `<div class="more"><button class="btn" type="button">Zobrazit další vizualizace (${items.length - more})</button></div>` : ""}
 </div>`;
@@ -231,7 +231,7 @@ async function home() {
   <div class="stage-cap"><span id="stageCap">${esc(WORK[HERO[0]].t + " — " + meta(WORK[HERO[0]]))}</span><span class="dots" id="stageDots">${HERO.map((_, n) => `<button type="button" aria-label="Snímek ${n + 1}"${n ? "" : ' class="on"'}></button>`).join("")}</span></div>
 </section>
 <section class="wrap"><div class="intro rv"><h2>Co děláme</h2><p class="big">${nb("Spojujeme architekturu a grafiku. Pomáháme vyprávět příběh projektu světlem, kompozicí a pohledem člověka,")} <em>${nb("který v domě bude jednou žít.")}</em></p></div></section>
-<section class="wrap" id="prace" style="padding-top:0">${gallery(items, { more: HOME_N, list: false })}</section>
+<section class="wrap" id="prace" style="padding-top:0">${gallery(COVERS.map(i => [WORK[i], i]), { list: false, title: "Vybrané projekty", count: true })}</section>
 <section class="wrap" id="projekty" style="padding-top:0">
   <div class="work-head"><h2>Projekty</h2><a class="btn" href="/projekty">Všechny projekty (${PROJECT_PAGES.length})</a></div>
   <div class="pcards">${PROJECT_PAGES.slice(0, 6).map(p => projCard(p)).join("")}</div>
@@ -295,7 +295,7 @@ ${s.closing ? `<p class="big" style="font-size:var(--s-l);margin-top:clamp(48px,
 </section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><a class="case" href="/studie/${other.slug}"><div class="media">${pic(sBase(other.cover), other.title + " – úvodní vizualizace", { sizes: "(max-width:860px) 100vw, 60vw" })}</div><div><p class="kick">Další studie</p><h3>${other.title}</h3><p>${nb(other.lead)}</p><span class="btn">Prohlédnout studii</span></div></a></section>`;
   const p = "/studie/" + s.slug;
-  return page({ path: p, dark: true, title: `${s.title} – případová studie | Archivisual`, desc: s.desc, body, image: "/" + sBase(s.cover) + ".jpg",
+  return page({ path: p, title: `${s.title} – případová studie | Archivisual`, desc: s.desc, body, image: "/" + sBase(s.cover) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Studie", "/#studie"], [s.title, p]]), { "@type": "CreativeWork", name: s.title, description: s.desc, creator: { "@id": SITE.url + "/#studio" }, image: s.gallery.map(g => SITE.url + "/" + sBase(g[0]) + ".jpg") }) });
 }
 
@@ -350,7 +350,7 @@ async function project(p, idx) {
 <section class="wrap"><div class="two-col"><h2>Atmosféra</h2><div><p class="big">${nb(esc(p.desc))}</p>${p.id === "2026_LivingSolutions_Kosicka" ? `<p style="margin-top:24px"><a class="btn" href="/studie/kosicka-courtyard">Případová studie Košická Courtyard</a></p>` : ""}</div></div></section>
 <section class="wrap" style="padding-top:0"><div class="sgal pgal">${rest.length > 1 ? `<div class="scol">${rest.map(it => fig(it)).join("")}</div>` : rest.map(it => fig(it, true)).join("")}</div></section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><div class="work-head"><h2 style="font-size:var(--s-xl)">Další projekty</h2><a class="btn" href="/projekty">Všechny projekty</a></div><div class="pcards">${others.map(o => projCard(o)).join("")}</div></section>`;
-  return page({ path: url, cur: "/projekty", dark: true, title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
+  return page({ path: url, cur: "/projekty", title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"], [p.t, url]]), { "@type": "CreativeWork", name: p.t, description: p.desc, ...(p.y ? { dateCreated: String(p.y) } : {}), creator: { "@id": SITE.url + "/#studio" }, ...(p.k ? { sourceOrganization: { "@type": "Organization", name: p.k } } : {}), image: p.items.map(([w]) => SITE.url + "/" + wBase(w) + ".jpg") }) });
 }
 
