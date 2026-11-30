@@ -295,7 +295,7 @@ ${s.closing ? `<p class="big" style="font-size:var(--s-l);margin-top:clamp(48px,
 </section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><a class="case" href="/studie/${other.slug}"><div class="media">${pic(sBase(other.cover), other.title + " – úvodní vizualizace", { sizes: "(max-width:860px) 100vw, 60vw" })}</div><div><p class="kick">Další studie</p><h3>${other.title}</h3><p>${nb(other.lead)}</p><span class="btn">Prohlédnout studii</span></div></a></section>`;
   const p = "/studie/" + s.slug;
-  return page({ path: p, title: `${s.title} – případová studie | Archivisual`, desc: s.desc, body, image: "/" + sBase(s.cover) + ".jpg",
+  return page({ path: p, dark: true, title: `${s.title} – případová studie | Archivisual`, desc: s.desc, body, image: "/" + sBase(s.cover) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Studie", "/#studie"], [s.title, p]]), { "@type": "CreativeWork", name: s.title, description: s.desc, creator: { "@id": SITE.url + "/#studio" }, image: s.gallery.map(g => SITE.url + "/" + sBase(g[0]) + ".jpg") }) });
 }
 
@@ -350,7 +350,7 @@ async function project(p, idx) {
 <section class="wrap"><div class="two-col"><h2>Atmosféra</h2><div><p class="big">${nb(esc(p.desc))}</p>${p.id === "2026_LivingSolutions_Kosicka" ? `<p style="margin-top:24px"><a class="btn" href="/studie/kosicka-courtyard">Případová studie Košická Courtyard</a></p>` : ""}</div></div></section>
 <section class="wrap" style="padding-top:0"><div class="sgal pgal">${rest.length > 1 ? `<div class="scol">${rest.map(it => fig(it)).join("")}</div>` : rest.map(it => fig(it, true)).join("")}</div></section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><div class="work-head"><h2 style="font-size:var(--s-xl)">Další projekty</h2><a class="btn" href="/projekty">Všechny projekty</a></div><div class="pcards">${others.map(o => projCard(o)).join("")}</div></section>`;
-  return page({ path: url, cur: "/projekty", title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
+  return page({ path: url, cur: "/projekty", dark: true, title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"], [p.t, url]]), { "@type": "CreativeWork", name: p.t, description: p.desc, ...(p.y ? { dateCreated: String(p.y) } : {}), creator: { "@id": SITE.url + "/#studio" }, ...(p.k ? { sourceOrganization: { "@type": "Organization", name: p.k } } : {}), image: p.items.map(([w]) => SITE.url + "/" + wBase(w) + ".jpg") }) });
 }
 

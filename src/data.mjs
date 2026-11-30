@@ -50,6 +50,8 @@ const big = new Set(Object.entries(ALL.reduce((o, w) => (w.c === "ind" && (o[w.p
 const N = sp(idx(w => w.c === "ind" && big.has(w.p.id)));
 const Ip = sp(I.slice(0, 30)).concat(I.slice(30));
 export const MAIN = []; { let e = 0, i = 0, n = 0; while (e < E.length || i < Ip.length || n < N.length) { for (let k = 0; k < 2 && e < E.length; k++) MAIN.push(E[e++]); if (i < Ip.length) MAIN.push(Ip[i++]); if (n < N.length && (MAIN.length >= 18 && MAIN.length % 9 < 3 || (e >= E.length && i >= Ip.length))) MAIN.push(N[n++]); } }
+// stejný projekt nesmí být v galerii Práce blíž než 5 pozic od sebe
+{ const out = [], rest = [...MAIN]; while (rest.length) { const recent = out.slice(-5).map(i => WORK[i].p); let k = rest.findIndex(i => !recent.includes(WORK[i].p)); if (k < 0) k = 0; out.push(rest.splice(k, 1)[0]); } MAIN.splice(0, MAIN.length, ...out); }
 export const HOME_N = 24;
 // ukázky u služeb (index = pořadí v SERVICES)
 export const EXTRA = { 3: { id: "letecke", items: spread(ALL.filter(w => w.c === "air")).map(w => WORK.indexOf(w)) }, 6: { id: "produkty", items: spread(ALL.filter(w => w.c === "prod" || w.c === "exp")).map(w => WORK.indexOf(w)) }, 7: { id: "schemata", items: spread(ALL.filter(w => w.c === "sch")).map(w => WORK.indexOf(w)) } };
@@ -61,7 +63,7 @@ export const COVERS = ["2026_Oikoi_Barrandov_EXT_08", "2026_LivingSolutions_Kosi
   "2026_VGP_Bilbao_EXT_02", "2026_Oikoi_Kreslice_EXT_02", "2026_LivingSolutions_Vinohrady_INT_02", "2024_Krupa_Smolnice_EXT_06", "2020_BogleArchitects_ExchangeHouse_EXT_02_ai", "2023_Archivisual_CarneaInterior_INT_29",
   "2025_Archum_VRT_EXT_03_v03", "2026_VGP_LeVerriere_EXT_08", "2026_Archivisual_Zvonkova_EXT_05", "2020_Archivisual_Lihovarska_EXT_04_ai", "2025_Archum_CimiceDrahan_EXT_01_v03", "2023_Archivisual_Scenografie_EXT_09_ai",
   "2025_VGP_Velizy_EXT_03", "2022_OKPyrus_Stodola_EXT_02_ai", "2026_Krupa_KlinikaZasov_EXT_03_v02", "2018_BogleArchitects_Ichtys_EXT_02_ai", "2022_VGP_Erfurt3_EXT_06", "2025_Krupa_Zbuzany_EXT_05",
-  "2026_VGP_DesGraves_EXT_02", "2026_PDS_NoveDvory_EXT_01", "2022_VGP_Leipzig_EXT_02"].map(f => { const i = pick(f); if (i < 0) throw new Error("Chybí titulní fotka " + f); return i; });
+  "2026_VGP_DesGraves_EXT_02", "2022_VGP_Leipzig_EXT_02"].map(f => { const i = pick(f); if (i < 0) throw new Error("Chybí titulní fotka " + f); return i; });
 export const HERO = ["2026_Oikoi_Barrandov_EXT_08", "2026_Oikoi_Kreslice_EXT_05", "2026_JKH_NaLukach_EXT_02", "2025_Archum_VRT_EXT_03_v03", "2024_Krupa_Smolnice_EXT_05"].map(pick).filter(i => i >= 0);
 
 export const SERVICES = [

@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/projekty/nove-dvory",
+      "destination": "/projekty",
+      "permanent": false
+    },
+    {
       "source": "/projekty/kulturni-dum-ladvi",
       "destination": "/projekty",
       "permanent": true

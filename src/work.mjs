@@ -1,4 +1,5 @@
 // Vygenerováno z podkladů Foto (tools/projects.json) a z Q:\PORTFOLIO (AI postprodukce má přednost). Fotky ve složce photos/.
+// Nové Dvory (PDS) zatím nezveřejňovat – čeká na schválení klienta (30. 11. 2026).
 export const PROJECTS = [
 {
 "id": "2018_BogleArchitects_Ichtys",
@@ -530,14 +531,6 @@ export const PROJECTS = [
 "y": 2026
 },
 {
-"id": "2026_PDS_NoveDvory",
-"slug": "nove-dvory",
-"desc": "Nová městská čtvrť v zimním podvečeru. Mokrá dlažba odráží rozsvícené výlohy, cihlově červený dům s podloubím a lidé spěchající domů mezi holými stromy.",
-"t": "Nové Dvory",
-"k": "PDS",
-"y": 2026
-},
-{
 "id": "2026_VGP_Bilbao",
 "t": "VGP Bilbao",
 "k": "VGP",
@@ -656,14 +649,6 @@ export const PHOTOS = [
 "p": "2026_Oikoi_Kreslice",
 "y": 2026,
 "k": "Oikoi",
-"c": "ext",
-"top": true
-},
-{
-"f": "2026_PDS_NoveDvory_EXT_01_v01",
-"p": "2026_PDS_NoveDvory",
-"y": 2026,
-"k": "PDS",
 "c": "ext",
 "top": true
 },
@@ -964,14 +949,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2026_Krupa_KlinikaZasov_EXT_01_v01",
-"p": "2026_Krupa_KlinikaZasov",
-"y": 2026,
-"k": "Krupa",
-"c": "ext",
-"top": false
-},
-{
 "f": "2026_Krupa_KlinikaZasov_EXT_01_v02",
 "p": "2026_Krupa_KlinikaZasov",
 "y": 2026,
@@ -996,23 +973,7 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2026_Krupa_KlinikaZasov_EXT_02_v03",
-"p": "2026_Krupa_KlinikaZasov",
-"y": 2026,
-"k": "Krupa",
-"c": "ext",
-"top": false
-},
-{
 "f": "2026_Krupa_KlinikaZasov_EXT_02_v04",
-"p": "2026_Krupa_KlinikaZasov",
-"y": 2026,
-"k": "Krupa",
-"c": "ext",
-"top": false
-},
-{
-"f": "2026_Krupa_KlinikaZasov_EXT_03_v01",
 "p": "2026_Krupa_KlinikaZasov",
 "y": 2026,
 "k": "Krupa",
@@ -1348,14 +1309,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2026_PDS_NoveDvory_EXT_02_v01",
-"p": "2026_PDS_NoveDvory",
-"y": 2026,
-"k": "PDS",
-"c": "ext",
-"top": false
-},
-{
 "f": "2026_VGP_Mannsworth_EXT_03_v01",
 "p": "2026_VGP_Mannsworth",
 "y": 2026,
@@ -1493,14 +1446,6 @@ export const PHOTOS = [
 },
 {
 "f": "2025_Archum_CimiceDrahan_EXT_07_v01",
-"p": "2025_Archum_CimiceDrahan",
-"y": 2025,
-"k": "Archum",
-"c": "ext",
-"top": false
-},
-{
-"f": "2025_Archum_CimiceDrahan_EXT_08_v01",
 "p": "2025_Archum_CimiceDrahan",
 "y": 2025,
 "k": "Archum",
