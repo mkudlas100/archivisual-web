@@ -6,13 +6,14 @@ import { SITE, CATS, WORK, MAIN, HOME_N, EXTRA, HERO, COVERS, VIDEOS, SERVICES, 
 import { readFileSync, existsSync } from "node:fs";
 import { OLD_POSTS } from "./src/posts-old.mjs";
 import { NEW_POSTS } from "./src/posts-new.mjs";
+import { DEV_POSTS } from "./src/posts-dev.mjs";
 import { STUDIES } from "./src/studies.mjs";
 
 const OUT = "dist";
 const NOINDEX = process.env.NOINDEX !== "0"; // do spuštění ostrého webu zakázat indexování
 const HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : SITE.url;
 
-const POSTS = [...NEW_POSTS, ...OLD_POSTS];
+const POSTS = [...DEV_POSTS, ...NEW_POSTS, ...OLD_POSTS];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const WHITE = process.env.THEME === "white" || process.env.VERCEL_GIT_COMMIT_REF === "varianta-bila"; // srovnávací varianta s bílým pozadím
 const LOGO = (() => { const t = readFileSync("static/img/logo.svg", "utf8"); const P = [...t.matchAll(/<path data-g="(\w)" d="([^"]+)"\/>/g)]; const c = t.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/);
@@ -274,7 +275,7 @@ async function home() {
 </section>
 <section class="wrap related" style="padding-block:clamp(64px,8vw,110px)">
   <div class="work-head"><h2 style="font-size:var(--s-xl)">Z blogu</h2><a class="btn" href="/blog-archivisual">Všechny články</a></div>
-  <div class="posts">${NEW_POSTS.slice(0, 3).map(postCard).join("")}</div>
+  <div class="posts">${[...DEV_POSTS, ...NEW_POSTS].slice(0, 3).map(postCard).join("")}</div>
 </section>`;
   return page({ path: "/", home: true, image: "/img/og.jpg", title: "Archivisual – architektonické 3D vizualizace, Praha", desc: `Pražské studio 3D vizualizací od roku ${SITE.since}. Exteriérové a interiérové vizualizace, animace, letecké záběry a virtuální prohlídky pro developery a architekty.`, body, schema: ld({ "@type": "WebSite", "@id": SITE.url + "/#web", url: SITE.url + "/", name: "Archivisual", inLanguage: "cs", publisher: { "@id": SITE.url + "/#studio" } }) });
 }
