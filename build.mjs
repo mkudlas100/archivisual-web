@@ -151,7 +151,7 @@ ${contact()}
 </main>
 <footer class="site wrap">
   <div class="f-brand"><a href="/" class="logo" aria-label="Archivisual – úvod">${logoSvg()}</a><p>3D vizualizace od roku ${SITE.since}</p></div>
-  <div class="f-legal">${SITE.company ? `<p>${esc(SITE.company.name)}<br>IČO ${esc(SITE.company.ico)}<br>${esc(SITE.company.seat)}${SITE.company.register ? "<br>" + esc(SITE.company.register) : ""}</p>` : ""}<p>Ateliér: ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}<br>${SITE.email}</p></div>
+  <div class="f-legal">${SITE.company ? `<p>Provozovatelé:<br>${SITE.company.map(c => `${esc(c.name)}, IČO ${esc(c.ico)}, ${esc(c.seat)}`).join("<br>")}</p>` : ""}<p>Ateliér: ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}<br>${SITE.email}</p></div>
   <nav aria-label="Patička"><a href="/portfolio">Portfolio</a><a href="/o-nas">O nás</a><a href="/blog-archivisual">Blog</a><a href="/kontakt">Kontakt</a><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>${SITE.social.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</nav>
   <p class="f-copy">© ${new Date().getFullYear()} Archivisual</p>
 </footer>
@@ -393,11 +393,11 @@ async function kontakt() {
 
 async function privacy() {
   const c = SITE.company;
-  const who = c ? `${esc(c.name)}, IČO ${esc(c.ico)}, se sídlem ${esc(c.seat)}` : `studio Archivisual, ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}`;
+  const who = c ? c.map(x => `${x.name}, IČO ${x.ico}, se sídlem ${x.seat}`).join(", a ") + ", kteří spolupracují pod značkou Archivisual (ateliér " + SITE.address.street + ", " + SITE.address.zip + " " + SITE.address.city + ")" : `studio Archivisual, ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}`;
   const body = `<header class="page-head wrap"><nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><span>Ochrana osobních údajů</span></nav><h1>Zásady ochrany osobních údajů</h1></header>
 <article class="art wrap"><div class="prose">
 <p class="lead">${nb("Osobní údaje zpracováváme jen v rozsahu nutném k vyřízení vaší poptávky. Na webu nepoužíváme analytické ani reklamní cookies.")}</p>
-<h2>Kdo údaje zpracovává</h2><p>${nb("Správcem osobních údajů je " + who + ". Kontakt: ")}<a href="mailto:${SITE.email}">${SITE.email}</a>, ${SITE.phones[0].label}.</p>
+<h2>Kdo údaje zpracovává</h2><p>${nb((c ? "Správci osobních údajů jsou " : "Správcem osobních údajů je ") + who + ". Kontakt: ")}<a href="mailto:${SITE.email}">${SITE.email}</a>, ${SITE.phones[0].label}.</p>
 <h2>Jaké údaje a proč</h2><p>${nb("Když nám pošlete poptávku přes formulář, zpracujeme jméno a název firmy, e-mail, telefon (pokud ho vyplníte), text zprávy a přiložené soubory. Údaje použijeme jen k odpovědi na poptávku a k přípravě nabídky. Právním základem je jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR).")}</p>
 <h2>Jak dlouho údaje uchováváme</h2><p>${nb("Po dobu vyřizování poptávky. Pokud nedojde ke spolupráci, poptávku smažeme nejpozději do 2 let. Pokud spolupráce vznikne, uchováváme údaje po dobu, kterou ukládají účetní a daňové předpisy.")}</p>
 <h2>Kdo další k údajům má přístup</h2><ul>

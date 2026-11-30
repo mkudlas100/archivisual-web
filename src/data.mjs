@@ -16,7 +16,11 @@ export const SITE = {
     ["Pinterest", "https://cz.pinterest.com/matjkudlika/archivisual/"],
   ],
   // Provozovatel pro patičku a zásady ochrany osobních údajů – doplnit podle rejstříku (čeká na klienta)
-  company: null, // např. { name: "…", ico: "…", seat: "…", register: "…" }
+  // Provozovatelé (ARES, ověřeno 30. 11. 2026): dvě fyzické osoby podnikající pod značkou Archivisual
+  company: [
+    { name: "Matěj Kudlička", ico: "74389840", seat: "Krhanice 289, 257 42 Krhanice" },
+    { name: "Michele Corradini", ico: "76539440", seat: "Opatovice I 27, 286 01 Opatovice I" },
+  ],
   team: [
     // Fotka: team/<foto>.jpg (na výšku 4:5). Dokud chybí, ukazují se iniciály.
     { name: "Matěj Kudlička", role: "3D artist", email: "kudlicka@archivisual.cz", tel: "+420724589403", telL: "+420 724 589 403", foto: "matej", bio: "Stará se o scénu, světlo a výsledný obraz. Od prvního modelu po poslední retuš hlídá, aby vizualizace působila jako fotka hotové stavby." },
