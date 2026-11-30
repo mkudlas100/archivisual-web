@@ -1,0 +1,75 @@
+[
+ {
+  "cas": "2026-11-30T18:30",
+  "id": "2026-12-rugby",
+  "typ": "CAROUSEL",
+  "urls": [
+   "https://www.archivisual.cz/ig/2026-12-rugby-01.jpg",
+   "https://www.archivisual.cz/ig/2026-12-rugby-02.jpg",
+   "https://www.archivisual.cz/ig/2026-12-rugby-03.jpg",
+   "https://www.archivisual.cz/ig/2026-12-rugby-04.jpg",
+   "https://www.archivisual.cz/ig/2026-12-rugby-05.jpg",
+   "https://www.archivisual.cz/ig/2026-12-rugby-06.jpg"
+  ],
+  "popisek": "Smíchovské ragby dostane nový domov. Tribuna s lehkou dřevěnou střechou, hřiště pod širokým nebem a zázemí pro hráče i fanoušky. Areál se připravuje k realizaci, hrát se tu má od roku 2028.\n\nVizualizace jsme připravili ve spolupráci s Bogle Architects.\n\nPlánujete sportoviště nebo veřejnou stavbu? Odkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace nového ragbyového stadionu RC Tatra Smíchov s dřevěnou střechou tribuny",
+  "user_tags": [],
+  "stav": "ceka",
+  "media_id": null
+ },
+ {
+  "cas": "2026-12-01T08:30",
+  "id": "2026-12-zvonkova",
+  "typ": "CAROUSEL",
+  "urls": [
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-01.jpg",
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-02.jpg",
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-03.jpg",
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-04.jpg",
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-05.jpg",
+   "https://www.archivisual.cz/ig/2026-12-zvonkova-06.jpg"
+  ],
+  "popisek": "Domov na okraji lesa. Srdcovka Zvonková jsou dva domy s apartmány na Šumavě u Horní Plané, kde se dá trávit víkend i celý rok.\n\nPro projekt jsme připravili vizualizace a zákres do leteckého snímku, aby bylo vidět, jak domy zapadnou do okolí. Více o apartmánech najdete u @srdcovkazvonkova.\n\nChystáte podobný projekt? Odkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace dvou domů s apartmány Srdcovka Zvonková v podzimní šumavské krajině",
+  "user_tags": [
+   {
+    "username": "srdcovkazvonkova",
+    "x": 0.5,
+    "y": 0.55
+   }
+  ],
+  "stav": "ceka",
+  "media_id": null
+ },
+ {
+  "cas": "2026-12-01T18:30",
+  "id": "2026-12-interiery",
+  "typ": "CAROUSEL",
+  "urls": [
+   "https://www.archivisual.cz/ig/2026-12-interiery-01.jpg",
+   "https://www.archivisual.cz/ig/2026-12-interiery-02.jpg",
+   "https://www.archivisual.cz/ig/2026-12-interiery-03.jpg",
+   "https://www.archivisual.cz/ig/2026-12-interiery-04.jpg",
+   "https://www.archivisual.cz/ig/2026-12-interiery-05.jpg",
+   "https://www.archivisual.cz/ig/2026-12-interiery-06.jpg"
+  ],
+  "popisek": "Interiéry, které prodávají. Byty v Košické a na Vinohradech pro Living Solutions, milánský byt v historickém domě a Carnea, kde každý byt dostal vlastní příběh.\n\nDobrá vizualizace interiéru ukáže světlo, materiály a atmosféru dřív, než se postaví první příčka.\n\nProdáváte byty? Odkaz na web najdete v profilu.",
+  "alt_text": "Interiérové vizualizace bytů: Milano, Košická, Vinohrady a Carnea",
+  "user_tags": [],
+  "stav": "ceka",
+  "media_id": null
+ },
+ {
+  "cas": "2026-12-02T08:30",
+  "id": "2026-12-vrt",
+  "typ": "IMAGE",
+  "urls": [
+   "https://www.archivisual.cz/ig/2026-12-vrt-01.jpg"
+  ],
+  "popisek": "2. cena v soutěži Správy železnic na terminál vysokorychlostní trati Kořenice – Bečváry. Nádraží s dlouhou zelenou střechou, které se ztrácí v krajině.\n\nVizualizace soutěžního návrhu pro tým AREP – ARCHUM – AREP Architectes.\n\nChystáte soutěž? Ozvěte se včas, ať je čas na ladění. Odkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace terminálu vysokorychlostní trati Kořenice – Bečváry se zelenou střechou",
+  "user_tags": [],
+  "stav": "ceka",
+  "media_id": null
+ }
+]

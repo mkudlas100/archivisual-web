@@ -1,0 +1,137 @@
+[
+ {
+  "id": "2026-12-rugby",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2020_BogleArchitects_Rugby_EXT_06_ai",
+    "kick": "Bogle Architects · Praha",
+    "title": "Nový stadion<br>RC Tatra Smíchov",
+    "sub": "Areál se připravuje k realizaci, hrát se tu má od roku 2028."
+   },
+   {
+    "type": "inner",
+    "img": "2020_BogleArchitects_Rugby_EXT_01_ai",
+    "cap": "Tribuna s lehkou dřevěnou střechou",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2020_BogleArchitects_Rugby_EXT_03_ai",
+    "cap": "Pohled z hřiště na hlavní tribunu",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2020_BogleArchitects_Rugby_EXT_04_ai",
+    "cap": "Večerní atmosféra pod širokým nebem",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2020_BogleArchitects_Rugby_EXT_05_ai",
+    "cap": "Zázemí a příchod do areálu",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "cta",
+    "title": "Plánujete<br>sportoviště?",
+    "text": "Vizualizace pomohou projekt vysvětlit investorovi, městu i fanouškům. Pošlete nám výkresy nebo model."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-vrt",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2025_Archum_VRT_EXT_03_v03",
+    "kick": "2. cena · soutěž VRT",
+    "title": "Terminál<br>Kořenice – Bečváry",
+    "sub": "Vizualizace soutěžního návrhu týmu AREP – ARCHUM – AREP Architectes."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-interiery",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2025_Corradini_Milano_INT_07_v01",
+    "kick": "Interiérové vizualizace",
+    "title": "Interiéry,<br>které prodávají",
+    "sub": "Výběr z posledních projektů pro developery a architekty."
+   },
+   {
+    "type": "inner",
+    "img": "2026_LivingSolutions_Kosicka_INT_01_v01",
+    "cap": "Košická Courtyard, Vršovice",
+    "small": "Living Solutions"
+   },
+   {
+    "type": "inner",
+    "img": "2026_LivingSolutions_Vinohrady_INT_02_v01",
+    "cap": "Byt na Vinohradech",
+    "small": "Living Solutions"
+   },
+   {
+    "type": "inner",
+    "img": "2023_Archivisual_CarneaInterior_INT_16_ai",
+    "cap": "Carnea – byt plný zeleně",
+    "small": "Interiérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2023_Archivisual_CarneaInterior_INT_29_v01",
+    "cap": "Carnea – dřevo a tlumené světlo",
+    "small": "Interiérová vizualizace"
+   },
+   {
+    "type": "cta",
+    "title": "Prodáváte<br>byty?",
+    "text": "Vizualizace interiérů pro developery, od prvních náhledů po podklady do prodeje."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-zvonkova",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_Archivisual_Zvonkova_EXT_05",
+    "kick": "Srdcovka Zvonková · Šumava",
+    "title": "Domov<br>na okraji lesa",
+    "sub": "Dva domy s apartmány na Šumavě u Horní Plané."
+   },
+   {
+    "type": "inner",
+    "img": "2026_Archivisual_Zvonkova_EXT_01",
+    "cap": "Terasy a zahrady v podzimním světle",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2026_Archivisual_Zvonkova_EXT_03",
+    "cap": "Příjezd mezi břízami",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2026_Archivisual_Zvonkova_EXT_04",
+    "cap": "Nadhled do zvlněné šumavské krajiny",
+    "small": "Exteriérová vizualizace"
+   },
+   {
+    "type": "inner",
+    "img": "2026_Archivisual_Zvonkova_EXT_02",
+    "cap": "Zákres do leteckého snímku",
+    "small": "Fotozákres"
+   },
+   {
+    "type": "cta",
+    "title": "Prodáváte<br>apartmány?",
+    "text": "Vizualizace a fotozákresy ukážou, jak bude projekt zapadat do krajiny, dřív než se začne stavět."
+   }
+  ]
+ }
+]
