@@ -4,6 +4,7 @@ export const SITE = {
   url: "https://www.archivisual.cz",
   since: 2006,
   email: "kontakt@archivisual.cz",
+  ga4: null, // měřicí ID Google Analytics 4, např. "G-XXXXXXX"; s ním se zapne cookie lišta (Consent Mode v2)
   phones: [
     { tel: "+420724589403", label: "+420 724 589 403", who: "Matěj Kudlička" },
     { tel: "+420608776171", label: "+420 608 776 171", who: "Michele Corradini" },

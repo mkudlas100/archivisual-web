@@ -445,3 +445,9 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .card figcaption .ft,.vid figcaption .ft{color:inherit;font-weight:500;white-space:normal}
 .lb .bar .lbt{color:inherit;font-weight:500}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin-left:auto;background:#17191B;color:#F5F5F2;padding:18px 20px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);display:grid;gap:14px;font-size:var(--s-s)}
+.cc[hidden]{display:none}
+.cc a{color:#D9A24A}
+.cc div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.cc .btn{color:#F5F5F2;border-color:rgba(245,245,242,.4)}
+.cc .btn.solid{background:#F5F5F2;color:#17191B;border-color:#F5F5F2}
