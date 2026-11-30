@@ -14,6 +14,7 @@ const NOINDEX = process.env.NOINDEX !== "0"; // do spuštění ostrého webu zak
 const HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : SITE.url;
 
 const POSTS = [...DEV_POSTS, ...NEW_POSTS, ...OLD_POSTS];
+{ const seen = new Map(); for (const p of POSTS) { if (seen.has(p.img)) throw new Error(`Stejný úvodní obrázek u článků ${seen.get(p.img)} a ${p.slug} – použij jinou vizualizaci`); seen.set(p.img, p.slug); } }
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const WHITE = process.env.THEME === "white" || process.env.VERCEL_GIT_COMMIT_REF === "varianta-bila"; // srovnávací varianta s bílým pozadím
 const LOGO = (() => { const t = readFileSync("static/img/logo.svg", "utf8"); const P = [...t.matchAll(/<path data-g="(\w)" d="([^"]+)"\/>/g)]; const c = t.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/);

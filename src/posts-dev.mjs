@@ -6,7 +6,7 @@ date: "2026-11-30",
 title: "Vizualizace pro předprodej bytů: co potřebuje malý developerský projekt",
 seo: "Vizualizace pro předprodej bytů: průvodce pro malé developery",
 desc: "Kolik vizualizací potřebuje projekt s 5 až 40 byty, kdy je objednat a jak je použít od banky po inzerát. Praktický průvodce z praxe studia Archivisual.",
-img: "work:2026_JKH_NaLukach_EXT_02",
+img: "work:2024_Archum_Nymburk_EXT_13",
 tags: ["Developeři", "Prodej"],
 faq: [
   ["Kolik vizualizací potřebuje malý developerský projekt?", "U bytového domu s 5 až 40 byty obvykle stačí 3 až 5 exteriérů (hlavní pohled z ulice, pohled od zahrady, nadhled nebo zákres do okolí, případně večerní atmosféra) a 2 až 4 interiéry typických bytů. Víc záběrů dává smysl u projektů s více domy nebo s odlišnými typy bytů."],
