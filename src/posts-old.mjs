@@ -75,11 +75,11 @@ body: `
 {
 slug: "pripadova-studie-rezidencni-projekt",
 title: "Případová studie: 3D vizualizace rezidenčního projektu",
-desc: "Jak vznikly nadhledové a uliční vizualizace rezidenčního projektu na okraji Prahy: od modelu z Archicadu po postprodukci.",
-img: IMG + "c2f5dad8feae100ef630c137589d3b64/A-CAM-Front-Interactive-LightMix.jpg",
+desc: "Jak vznikly nadhledové a uliční vizualizace rezidenčního projektu Jinonice na okraji Prahy: od modelu z Archicadu po postprodukci.",
+img: "work:2024_Archivisual_Jinonice_EXT_09_ai",
 tags: ["Případové studie", "Developeři"],
 body: `
-<p class="lead">Rezidenční developerský projekt na okraji Prahy. Vizualizace vznikly pro marketing a zahrnovaly nadhledové i uliční záběry, které zachycují klidnou atmosféru okolí a krásu lokality.</p>
+<p class="lead">Rezidenční developerský projekt Jinonice na okraji Prahy: šest bílých vil se zelenými střechami v zahradách se vzrostlými stromy. Vizualizace vznikly pro marketing a zahrnovaly nadhledové i uliční záběry, které zachycují klidnou atmosféru okolí a krásu lokality.</p>
 <h2>Klient a zadání</h2>
 <p><b>Klient:</b> developerská společnost zaměřená na menší rezidenční projekty.</p>
 <p><b>Požadavek:</b> fotorealistické vizualizace exteriéru pro marketing. Nadhledové a uliční záběry s důrazem na klidnou, vesnickou atmosféru typickou pro lokalitu.</p>
@@ -90,11 +90,16 @@ body: `
 <p>Model z Archicadu jsme upravili pro vyšší úroveň detailu, doplnili prvky podle zadání a terén tak, aby odpovídal skutečnosti. Pak jsme navrhli několik variant kamer a s klientem vybrali nejlepší úhly. Náladu jsme si předem ujasnili na moodboardu.</p>
 <h2>Atmosféra a kompozice</h2>
 <p><b>Nadhledy.</b> Pracovali jsme s částečným zákresem okolí. Aby projekt co nejvěrněji zapadl do skutečného prostředí, pořídili jsme letecké záběry dronem.</p>
+{{FOTO:2024_Archivisual_Jinonice_EXT_08_ai|Nadhled: vily zasazené mezi louku a zástavbu;;2024_Archivisual_Jinonice_EXT_06|Ulice se vzrostlým stromem a pohled podél celého souboru}}
 <p><b>Světla a textury.</b> Každý záběr dostal vlastní nastavení světel, scény, textur a stafáže: lidé, auta, stromy.</p>
+{{FOTO:2024_Archivisual_Jinonice_EXT_05_ai|Vjezd za zapadajícího slunce;;2024_Archivisual_Jinonice_EXT_04_ai|Uliční pohled s opěrnou zdí a zelení}}
 <p><b>Zpětná vazba.</b> Připomínky investora a architektů k architektuře, texturám a okolí jsme zapracovali.</p>
 <p><b>Finále.</b> Vizualizace jsme vyrenderovali ve vysokém rozlišení a v postprodukci doladili atmosféru klidného místa.</p>
+{{FOTO:2024_Archivisual_Jinonice_EXT_01_ai|Zahrada s terasou v odpoledním slunci;;2024_Archivisual_Jinonice_EXT_02_ai|Stejná zahrada po dešti}}
 <h2>Výsledek</h2>
-<ul><li>Detailní fotorealistické nadhledové i uliční záběry, které ukazují architekturu i atraktivní lokalitu.</li><li>Vizualizace posloužily investorovi jako hlavní marketingový nástroj.</li><li>Díky dlouhodobé spolupráci proběhlo vše hladce a rychle.</li></ul>`
+<ul><li>Detailní fotorealistické nadhledové i uliční záběry, které ukazují architekturu i atraktivní lokalitu.</li><li>Vizualizace posloužily investorovi jako hlavní marketingový nástroj.</li><li>Díky dlouhodobé spolupráci proběhlo vše hladce a rychle.</li></ul>
+{{FOTO:2024_Archivisual_Jinonice_EXT_03_ai|Terasa a obývací pokoj za zatažené oblohy;;2024_Archivisual_Jinonice_EXT_07_ai|Vila od zahrady v podvečer}}
+<p>Všechny vizualizace najdete na stránce <a href="/projekty/jinonice">projektu Jinonice</a>.</p>`
 },
 {
 slug: "virtualni-staging",
