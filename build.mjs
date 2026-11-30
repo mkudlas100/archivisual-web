@@ -182,7 +182,7 @@ function contact() {
       <div><dt>Mapa</dt><dd><a href="${SITE.map}" target="_blank" rel="noopener">Otevřít v Google Mapách</a></dd></div>
     </dl>
     <form id="form" action="/api/poptavka" method="POST">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="_hp_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <div class="fld"><label for="f-name">Jméno a firma</label><input id="f-name" name="Jméno" autocomplete="name" required></div>
         <div class="fld"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>

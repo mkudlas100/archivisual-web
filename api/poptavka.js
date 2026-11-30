@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   const fail = (code, msg) => isJson ? res.status(code).json({ ok: false, error: msg }) : res.redirect(303, "/kontakt?chyba=1#form");
 
   // Skryté pole proti robotům: prohlížeč ho někdy vyplní sám, proto poptávku neztrácíme, jen označíme.
-  const suspect = !!String(b._honey || "").trim();
+  const suspect = !!String(b._honey || b._hp_web || "").trim();
   const name = String(b.name || b["Jméno"] || "").trim().slice(0, 200);
   const email = String(b.email || "").trim().slice(0, 200);
   const phone = String(b.phone || b["Telefon"] || "").trim().slice(0, 60);

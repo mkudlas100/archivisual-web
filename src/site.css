@@ -253,7 +253,7 @@ html{overflow-x:clip}
 .contact .btn{border-color:#ECECE8;color:#ECECE8;justify-self:start}
 .contact .btn:hover{background:#ECECE8;color:#17191B}
 .note{font-size:var(--s-xs);color:#9EA1A3}
-.hp{position:absolute;left:-9999px}
+.hp{display:none}
 @media (max-width:760px){.ct-grid,.two{grid-template-columns:1fr}}
 footer.site{background:#17191B;color:#9EA1A3;font-size:var(--s-s);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,2fr);gap:24px 40px;align-items:start;padding-block:40px calc(32px + env(safe-area-inset-bottom,0px));border-top:1px solid #2C2E30}
 footer.site .logo{color:#ECECE8}footer.site .wm{height:56px}
