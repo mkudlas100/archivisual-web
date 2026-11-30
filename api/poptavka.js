@@ -46,7 +46,7 @@ ${attachments.length ? `<p style="font-family:Arial,sans-serif;color:#666">Pří
     body: JSON.stringify({
       from: process.env.MAIL_FROM || "Archivisual web <poptavka@archivisual.cz>",
       to: [TO], reply_to: email,
-      subject: `${suspect ? "[možná spam] " : ""}Poptávka z webu: ${name}${service ? " – " + service : ""}`,
+      subject: `${suspect ? "[možná spam] " : ""}Archivisual – nová poptávka vizualizace: ${name}${service ? " (" + service + ")" : ""}`,
       html, text, attachments: attachments.length ? attachments : undefined,
     }),
   });
