@@ -577,6 +577,30 @@ export const PROJECTS = [
 "t": "Medard",
 "k": "Bogle Architects",
 "y": null
+},
+{
+"id": "2017_Archivisual_Zimmer",
+"t": "Expozice Zimmer",
+"slug": "expozice-zimmer",
+"desc": "Výstavní stánek pro výrobce zdravotnické techniky. Bílé objemy s dřevěnými detaily, lounge s pohovkami, zóna s přístroji a zvlněný podhled, který celý prostor sjednocuje.",
+"k": "",
+"y": 2017
+},
+{
+"id": "2023_Archivisual_DesertVillas",
+"t": "Pouštní vily",
+"slug": "pousti-vily",
+"desc": "Nízké vily se šikmými střechami mezi kameny a suchými keři. Teplé ranní světlo, ptáci nad krajinou a klid otevřené pouště.",
+"k": "",
+"y": 2023
+},
+{
+"id": "2023_Archivisual_Museum",
+"t": "Muzeum",
+"slug": "muzeum",
+"desc": "Pavilon s převislou střechou a prosklenou fasádou mezi borovicemi. Měkké světlo lesa a cestička, která návštěvníka vede ke vstupu.",
+"k": "",
+"y": 2023
 }
 ];
 export const PHOTOS = [
@@ -2197,14 +2221,6 @@ export const PHOTOS = [
 "top": false
 },
 {
-"f": "2023_Archivisual_CarneaInterior_INT_16_v01",
-"p": "2023_Archivisual_CarneaInterior",
-"y": 2023,
-"k": "",
-"c": "int",
-"top": false
-},
-{
 "f": "2023_Archivisual_CarneaInterior_INT_17_v01",
 "p": "2023_Archivisual_CarneaInterior",
 "y": 2023,
@@ -2519,38 +2535,6 @@ export const PHOTOS = [
 {
 "f": "2020_BogleArchitects_Pruhonice_EXT_03_v01",
 "p": "2020_BogleArchitects_Pruhonice",
-"y": 2020,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
-"f": "2020_BogleArchitects_Rugby_EXT_01_v02",
-"p": "2020_BogleArchitects_Rugby",
-"y": 2020,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
-"f": "2020_BogleArchitects_Rugby_EXT_03_v01",
-"p": "2020_BogleArchitects_Rugby",
-"y": 2020,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
-"f": "2020_BogleArchitects_Rugby_EXT_04_v01",
-"p": "2020_BogleArchitects_Rugby",
-"y": 2020,
-"k": "Bogle Architects",
-"c": "ext",
-"top": false
-},
-{
-"f": "2020_BogleArchitects_Rugby_EXT_05_v01",
-"p": "2020_BogleArchitects_Rugby",
 "y": 2020,
 "k": "Bogle Architects",
 "c": "ext",
@@ -3506,6 +3490,134 @@ export const PHOTOS = [
 "y": 2024,
 "k": "",
 "c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_Rugby_EXT_01_ai",
+"p": "2020_BogleArchitects_Rugby",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_Rugby_EXT_03_ai",
+"p": "2020_BogleArchitects_Rugby",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": true
+},
+{
+"f": "2020_BogleArchitects_Rugby_EXT_04_ai",
+"p": "2020_BogleArchitects_Rugby",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_Rugby_EXT_05_ai",
+"p": "2020_BogleArchitects_Rugby",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2020_BogleArchitects_Rugby_EXT_06_ai",
+"p": "2020_BogleArchitects_Rugby",
+"y": 2020,
+"k": "Bogle Architects",
+"c": "ext",
+"top": false
+},
+{
+"f": "2023_Archivisual_CarneaInterior_INT_16_ai",
+"p": "2023_Archivisual_CarneaInterior",
+"y": 2023,
+"k": "",
+"c": "int",
+"top": true
+},
+{
+"f": "2023_Archivisual_DesertVillas_EXT_01_ai",
+"p": "2023_Archivisual_DesertVillas",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2023_Archivisual_Museum_EXT_01_ai",
+"p": "2023_Archivisual_Museum",
+"y": 2023,
+"k": "",
+"c": "ext",
+"top": true
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_01_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_02_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_03_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_04_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_05_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_06_v02",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_07_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
+"top": false
+},
+{
+"f": "2017_Archivisual_Zimmer_PROD_08_v01",
+"p": "2017_Archivisual_Zimmer",
+"y": 2017,
+"k": "",
+"c": "exp",
 "top": false
 }
 ];

@@ -75,3 +75,5 @@ var form=$("#form");if(form)form.addEventListener("submit",function(e){var m=$("
   var f=$("#f-file");if(f&&f.files){var sum=0;for(var k=0;k<f.files.length;k++)sum+=f.files[k].size;if(sum>10*1024*1024){e.preventDefault();n.textContent="Soubory mají dohromady přes 10 MB. Pošlete prosím odkaz na úložiště do zprávy.";return}}
   n.textContent="Odesílám…"});
 })();
+/* odkaz na konkrétní službu (#svc-…) rozbalí její řádek a dojede k němu */
+(function(){function go(){var h=location.hash;if(h.indexOf("#svc-")!==0)return;var el=document.getElementById(h.slice(1));if(!el||el.tagName!=="DETAILS")return;el.open=true;var m=document.getElementById("menu");if(m&&m.classList.contains("open")){m.classList.remove("open");document.body.style.overflow=""}setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:y,behavior:"smooth"})},350)}window.addEventListener("hashchange",go);if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();

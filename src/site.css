@@ -200,10 +200,10 @@ html{overflow-x:clip}
 .related{border-top:1px solid var(--line)}
 
 /* study */
-.study-cover{position:relative;color:#ECECE8;padding-top:calc(76px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,#2B2E31 0,#222528 45%,#17191B 100%);overflow:hidden}
+.study-cover{position:relative;color:#ECECE8;padding-top:calc(76px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,var(--paper) 0,var(--paper) calc(76px + env(safe-area-inset-top,0px)),#26292C calc(76px + env(safe-area-inset-top,0px)),#1B1D20 100%);overflow:hidden}
 /* jemná rastrová mřížka jako na výkresu, nahoře výraznější, dolů mizí */
-.study-cover::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,138,46,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(201,138,46,.22) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.3) 100%)}
-.study-cover img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 250px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.study-cover::before{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(76px + env(safe-area-inset-top,0px));pointer-events:none;background-image:linear-gradient(rgba(201,138,46,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(201,138,46,.22) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center bottom;-webkit-mask-image:linear-gradient(180deg,transparent 55%,#000 100%);mask-image:linear-gradient(180deg,transparent 55%,#000 100%)}
+.study-cover img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 250px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%)}
 @media (max-width:760px){.study-cover img{aspect-ratio:3/2}}
 .study-cover .in{position:relative;z-index:1;padding-block:clamp(18px,2.4vw,32px) clamp(28px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:4px 32px;align-items:end}
 .study-cover .in .kick{grid-column:1/-1}
@@ -411,3 +411,16 @@ footer.site nav{display:flex;gap:10px 22px;flex-wrap:wrap}
 .grid .card img{height:100%;object-fit:cover}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* rozbalovací menu Služby */
+.dd{position:relative;display:inline-flex}
+.dd-i{width:10px;height:6px;margin-left:6px;vertical-align:middle;transition:transform .3s var(--ease)}
+.dd-p{position:absolute;top:100%;left:-18px;min-width:250px;padding:10px 0;margin-top:12px;background:var(--paper);box-shadow:0 1px 0 var(--line),0 18px 40px rgba(0,0,0,.12);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s var(--ease),visibility .25s;z-index:50}
+.dd-p::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd-p a{padding:10px 18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.dd-p a:hover,.dd-p a:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--glow-ink)}
+.dd:hover .dd-p,.dd:focus-within .dd-p{opacity:1;visibility:visible;transform:none}
+.dd:hover .dd-i,.dd:focus-within .dd-i{transform:rotate(180deg)}
+body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
+.menu .msub{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 10px;font-size:var(--s-s)}
+.menu .msub a{font-size:inherit!important;color:var(--mute)}
