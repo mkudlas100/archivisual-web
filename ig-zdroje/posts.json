@@ -135,18 +135,6 @@
   ]
  },
  {
-  "id": "2026-12-lihovarska",
-  "slides": [
-   {
-    "type": "cover",
-    "img": "2020_Archivisual_Lihovarska_EXT_04_ai",
-    "kick": "Lihovarská · Praha",
-    "title": "Lihovarská",
-    "sub": "Cihla, ocel a industriální minulost místa."
-   }
-  ]
- },
- {
   "id": "2026-12-barrandov",
   "slides": [
    {
@@ -155,19 +143,6 @@
     "kick": "Oikoi · Praha",
     "title": "Barrandov",
     "sub": "Terasové domy, park a zelené střechy v jednom souboru."
-   }
-  ]
- },
- {
-  "id": "2026-12-ichtys",
-  "slides": [
-   {
-    "type": "cover",
-    "img": "2018_BogleArchitects_Ichtys_EXT_02_ai",
-    "kick": "Bogle Architects · Praha",
-    "title": "Ichtys",
-    "sub": "Prosklená věž nad zeleným vnitroblokem.",
-    "pos": "50% 0%"
    }
   ]
  },
@@ -208,18 +183,6 @@
   ]
  },
  {
-  "id": "2026-12-stodola",
-  "slides": [
-   {
-    "type": "cover",
-    "img": "2022_OKPyrus_Stodola_EXT_02_ai",
-    "kick": "OK Pyrus · 2022",
-    "title": "Roubenka<br>Stodola",
-    "sub": "Dřevěná stodola předělaná na bydlení."
-   }
-  ]
- },
- {
   "id": "2026-12-kreslice",
   "slides": [
    {
@@ -240,6 +203,42 @@
     "kick": "Scénografie · Český Krumlov",
     "title": "Pódium<br>v parku",
     "sub": "Několik nálad jedné scény, od koncertu po show."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-nymburk",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2024_Archum_Nymburk_EXT_11_v02",
+    "kick": "Archum · Nymburk",
+    "title": "Nymburk",
+    "sub": "Nová čtvrť plná zeleně a každodenního života."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-smolnice",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2024_Krupa_Smolnice_EXT_06_v01",
+    "kick": "Krupa · 2024",
+    "title": "Rodinný dům<br>Smolnice",
+    "sub": "Pohled z hladiny bazénu u bílé vily mezi borovicemi."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-zasov",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_Krupa_KlinikaZasov_EXT_03_v02",
+    "kick": "Krupa · 2026",
+    "title": "Klinika<br>Zásov",
+    "sub": "Nová klinika s dřevěnou fasádou v ulici malého města."
    }
   ]
  }

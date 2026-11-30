@@ -74,13 +74,13 @@
  },
  {
   "cas": "2026-12-02T18:30",
-  "id": "2026-12-lihovarska",
+  "id": "2026-12-nymburk",
   "typ": "IMAGE",
   "urls": [
-   "https://www.archivisual.cz/ig/2026-12-lihovarska-01.jpg"
+   "https://www.archivisual.cz/ig/2026-12-nymburk-01.jpg"
   ],
-  "popisek": "Cihlová fasáda, která připomíná industriální minulost místa. Obě budovy spojuje lokomotiva, kterou navrhl sochař David Černý.\n\nVizualizace bytového projektu Lihovarská.\n\nOdkaz na web najdete v profilu.",
-  "alt_text": "Vizualizace bytového domu Lihovarská s cihlovou fasádou",
+  "popisek": "Nová čtvrť plná zeleně a každodenního života. Děti na kolech, kavárna pod stromy a ulice v lidském měřítku.\n\nVizualizace pro Archum architekti.\n\nOdkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace nové čtvrti v Nymburce s ulicí plnou zeleně",
   "user_tags": [],
   "stav": "ceka",
   "media_id": null
@@ -100,13 +100,13 @@
  },
  {
   "cas": "2026-12-03T18:30",
-  "id": "2026-12-ichtys",
+  "id": "2026-12-smolnice",
   "typ": "IMAGE",
   "urls": [
-   "https://www.archivisual.cz/ig/2026-12-ichtys-01.jpg"
+   "https://www.archivisual.cz/ig/2026-12-smolnice-01.jpg"
   ],
-  "popisek": "Prosklená věž nad zeleným vnitroblokem. Západ slunce rozsvítí fasádu do zlatova a z výšky je vidět celé město.\n\nVizualizace jsme připravili ve spolupráci s Bogle Architects.\n\nOdkaz na web najdete v profilu.",
-  "alt_text": "Vizualizace prosklené věže Ichtys při západu slunce",
+  "popisek": "Bílá vila nízko v krajině kolem bazénu. Zatažená obloha, borovice a voda vytvářejí klidnou, skoro filmovou atmosféru.\n\nVizualizace pro Krupa.\n\nOdkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace bílé vily s bazénem mezi borovicemi",
   "user_tags": [],
   "stav": "ceka",
   "media_id": null
@@ -152,13 +152,13 @@
  },
  {
   "cas": "2026-12-05T18:30",
-  "id": "2026-12-stodola",
+  "id": "2026-12-zasov",
   "typ": "IMAGE",
   "urls": [
-   "https://www.archivisual.cz/ig/2026-12-stodola-01.jpg"
+   "https://www.archivisual.cz/ig/2026-12-zasov-01.jpg"
   ],
-  "popisek": "Dřevěná stodola předělaná na bydlení. Zima pod sněhem, děti na sáňkách a uvnitř teplý interiér se dřevem.\n\nVizualizace pro OK Pyrus.\n\nOdkaz na web najdete v profilu.",
-  "alt_text": "Vizualizace roubenky Stodola v zasněžené krajině",
+  "popisek": "Nová klinika s dřevěnou fasádou v ulici malého města. Stejný záběr jsme připravili za slunce, po dešti i pod bouřkovou oblohou.\n\nVizualizace pro Krupa.\n\nOdkaz na web najdete v profilu.",
+  "alt_text": "Vizualizace kliniky s dřevěnou fasádou v ulici malého města",
   "user_tags": [],
   "stav": "ceka",
   "media_id": null
