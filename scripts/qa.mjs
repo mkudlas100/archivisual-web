@@ -31,7 +31,7 @@ for (const f of html) {
   const s = fs.readFileSync(f, "utf8");
   const u = urlOf(f);
   const is404 = u === "/404";
-  const isTool = /^\/_/.test(u);
+  const isTool = /^\/_/.test(u) || /^\/google[0-9a-f]+$/.test(u);
   if (isTool) { warn(u, "pomocná stránka v dist"); continue; }
   pages++;
   const title = (s.match(/<title>([^<]*)<\/title>/) || [])[1];
@@ -93,7 +93,7 @@ for (const [d, us] of descs) if (us.length > 1) err(us.join(", "), "duplicitní 
 const sm = fs.existsSync(`${DIST}/sitemap.xml`) ? fs.readFileSync(`${DIST}/sitemap.xml`, "utf8") : "";
 const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 for (const l of smUrls) { const p = l.replace(SITE, "") || "/"; if (resolves(p) !== true) err("sitemap", "neexistující nebo přesměrovaná URL " + l); }
-const pageUrls = html.map(urlOf).filter(u => u !== "/404" && !/^\/_/.test(u) && u !== "/dekujeme");
+const pageUrls = html.map(urlOf).filter(u => u !== "/404" && !/^\/(_|google)/.test(u) && u !== "/dekujeme");
 for (const u of pageUrls) if (!smUrls.includes(SITE + (u === "/" ? "/" : u)) && !smUrls.includes(SITE + u)) warn("sitemap", "chybí " + u);
 // robots
 const rb = fs.readFileSync(`${DIST}/robots.txt`, "utf8");

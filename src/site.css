@@ -442,3 +442,6 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .vcard video{display:block;width:100%;height:100%;object-fit:cover}
 .vcard{cursor:default}
 .vbadge{position:absolute;top:12px;left:12px;font-size:var(--s-s);padding:5px 10px;border-radius:99px;background:rgba(23,25,27,.72);color:#F5F5F2;letter-spacing:.02em}
+.card figcaption .ft,.vid figcaption .ft{color:inherit;font-weight:500;white-space:normal}
+.lb .bar .lbt{color:inherit;font-weight:500}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

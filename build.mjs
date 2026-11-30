@@ -157,7 +157,7 @@ ${contact()}
 </footer>
 <div class="peek" id="peek" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Detail vizualizace">
-  <div class="bar"><b id="lbT"></b><span id="lbN"></span><a id="lbP2" class="lb-proj" hidden>Celý projekt</a><button id="lbX">Zavřít</button></div>
+  <div class="bar"><span id="lbT" class="lbt"></span><span id="lbN"></span><a id="lbP2" class="lb-proj" hidden>Celý projekt</a><button id="lbX">Zavřít</button></div>
   <figure id="lbFig"></figure>
   <div class="nav"><button id="lbP">Předchozí</button><span id="lbM"></span><button id="lbNx">Další</button></div>
 </div>
@@ -201,10 +201,10 @@ function contact() {
 
 /* ---------- komponenty ---------- */
 const card = (w, i, extra, count) => `<figure class="card" tabindex="0" data-c="${w.c}" data-i="${i}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}">
-  <div class="ph">${w.p.slug ? `<div class="acts"><button type="button" class="a-prev">Náhled</button><a href="${pUrl(w.p)}">Celý projekt</a></div>` : ""}${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", vizualizace pro " + w.k : ", 3D vizualizace") + (w.y ? ", " + w.y : ""), { sizes: WHITE ? "(max-width:700px) 100vw, 34vw" : "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", extra: w.pos ? ` style="object-position:${w.pos}"` : "" })}</div>
-  <figcaption><b>${esc(w.t)}</b><span>${esc(meta(w) || CATS[w.c])}${count && w.p.slug ? ` · ${WORK.filter(x => x.p === w.p).length} vizualizací` : ""}</span></figcaption>
+  <div class="ph">${w.p.slug ? `<div class="acts"><button type="button" class="a-prev">Náhled</button><a href="${pUrl(w.p)}">Celý projekt<span class="sr-only"> ${esc(w.t)}</span></a></div>` : ""}${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", vizualizace pro " + w.k : ", 3D vizualizace") + (w.y ? ", " + w.y : ""), { sizes: WHITE ? "(max-width:700px) 100vw, 34vw" : "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", extra: w.pos ? ` style="object-position:${w.pos}"` : "" })}</div>
+  <figcaption><span class="ft">${esc(w.t)}</span><span>${esc(meta(w) || CATS[w.c])}${count && w.p.slug ? ` · ${WORK.filter(x => x.p === w.p).length} vizualizací` : ""}</span></figcaption>
 </figure>`;
-const vcard = ([v, label, href, dur]) => `<figure class="card vcard" data-c="${v.id.startsWith("vgp") ? "ind" : v.id.startsWith("scen") ? "ext" : "int"}"><div class="ph"><div class="acts"><a href="${href}">${label}</a></div><video muted loop playsinline preload="none" poster="/video/${v.id}-mid.webp" data-src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><span class="vbadge" aria-hidden="true">▶ Video</span></div><figcaption><b>${esc(v.t)}</b><span>Video · ${dur}</span></figcaption></figure>`;
+const vcard = ([v, label, href, dur]) => `<figure class="card vcard" data-c="${v.id.startsWith("vgp") ? "ind" : v.id.startsWith("scen") ? "ext" : "int"}"><div class="ph"><div class="acts"><a href="${href}">${label}</a></div><video muted loop playsinline preload="none" poster="/video/${v.id}-mid.webp" data-src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><span class="vbadge" aria-hidden="true">▶ Video</span></div><figcaption><span class="ft">${esc(v.t)}</span><span>Video · ${dur}</span></figcaption></figure>`;
 const row = (w, i, extra) => `<div class="row" role="button" tabindex="0" data-c="${w.c}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-thumb="${thumb(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}"><span class="n">AV/${String(i + 1).padStart(3, "0")}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.k || "—")}</span><span class="muted">${CATS[w.c]}</span><span class="y">${w.y || ""}</span></div>`;
 function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfolio", count = false, video = null } = {}) {
   const counts = Object.keys(CATS).map(k => [k, items.filter(([w]) => w.c === k).length]).filter(([, n]) => n);
@@ -221,7 +221,7 @@ function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfo
 </div>`;
 }
 const projCard = (p, n = 0) => { const [w] = p.items.find(([x]) => x.home) || p.items[0]; return `<a class="pcard rv" href="${pUrl(p)}"><div class="ph">${pic(wBase(w), p.t + " – vizualizace", { sizes: "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" })}</div><div class="pc-t"><h3>${esc(p.t)}</h3><span>${esc([p.k, p.y].filter(Boolean).join(", "))}</span></div><p>${nb(esc(p.desc.split(". ")[0].replace(/\.$/, "")))}.</p><span class="pc-n">${p.items.length} vizualizací</span></a>`; };
-const videoFig = v => `<figure class="vid"><video controls preload="none" playsinline poster="/video/${v.id}.webp" src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><figcaption><b>${esc(v.t)}</b><span>${esc(v.m)}</span></figcaption></figure>`;
+const videoFig = v => `<figure class="vid"><video controls preload="none" playsinline poster="/video/${v.id}.webp" src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><figcaption><span class="ft">${esc(v.t)}</span><span>${esc(v.m)}</span></figcaption></figure>`;
 const postCard = p => `<a class="post" href="/${p.slug}"><div class="ph">${pic(blogBase(p), p.title, { sizes: "(max-width:700px) 100vw, 33vw" })}</div><span class="tg">${p.tags.join(" · ")}</span><h3>${nb(esc(p.title))}</h3><p>${nb(esc(p.desc))}</p></a>`;
 
 /* ---------- stránky ---------- */
@@ -232,7 +232,7 @@ async function home() {
 <section class="hero wrap">
   <h1><span>Architektonické</span><span>3D vizualizace</span><span class="muted">a animace</span></h1>
   <div class="hero-row">
-    <p>${nb("Ukážeme, jak bude stavba vypadat, dřív než se postaví. Vizualizace pro developery, architekty a designéry z ateliéru v pražském Karlíně.")}</p>
+    <p>${nb("Architektonické 3D vizualizace a animace ukážou, jak bude stavba vypadat, dřív než se postaví. Tvoříme je pro developery, architekty a designéry z ateliéru v pražském Karlíně.")}</p>
     <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout portfolio</a></div>
   </div>
   <p class="facts"><span><b>Od roku ${SITE.since}</b> tvoříme vizualizace</span><span><b>Exteriéry, interiéry</b>, animace a letecké záběry</span><span><b>Praha 8</b> – Karlín</span></p>
