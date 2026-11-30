@@ -77,3 +77,8 @@ var form=$("#form");if(form)form.addEventListener("submit",function(e){var m=$("
 })();
 /* odkaz na konkrétní službu (#svc-…) rozbalí její řádek a dojede k němu */
 (function(){function go(){var h=location.hash;if(h.indexOf("#svc-")!==0)return;var el=document.getElementById(h.slice(1));if(!el||el.tagName!=="DETAILS")return;el.open=true;var m=document.getElementById("menu");if(m&&m.classList.contains("open")){m.classList.remove("open");document.body.style.overflow=""}setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:y,behavior:"smooth"})},350)}window.addEventListener("hashchange",go);if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();
+// videa v galerii: načíst a pustit až ve viditelné oblasti
+(function(){var vs=document.querySelectorAll(".vcard video[data-src]");if(!vs.length)return;
+ if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.src=v.dataset.src;v.play().catch(function(){})});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener("loadedmetadata",function(){if(v.duration)v.currentTime=v.duration*(.15+Math.random()*.6)},{once:true})}var p=v.play();p&&p.catch(function(){})}else if(v.src)v.pause()})},{rootMargin:"200px 0px"});
+ vs.forEach(function(v){io.observe(v)})})();
