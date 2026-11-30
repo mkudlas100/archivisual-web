@@ -116,6 +116,7 @@ async function page({ path: p, title, desc, body, schema = "", image = "/img/og.
 ${NOINDEX || noindex ? '<meta name="robots" content="noindex, follow">' : ""}
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE.url}${image}"><meta property="og:locale" content="cs_CZ"><meta name="twitter:card" content="summary_large_image">
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${BUILD_DATE}">
@@ -396,13 +397,13 @@ async function privacy() {
   const who = c ? c.map(x => `${x.name}, IČO ${x.ico}, se sídlem ${x.seat}`).join(", a ") + ", kteří spolupracují pod značkou Archivisual (ateliér " + SITE.address.street + ", " + SITE.address.zip + " " + SITE.address.city + ")" : `studio Archivisual, ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}`;
   const body = `<header class="page-head wrap"><nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><span>Ochrana osobních údajů</span></nav><h1>Zásady ochrany osobních údajů</h1></header>
 <article class="art wrap"><div class="prose">
-<p class="lead">${nb("Osobní údaje zpracováváme jen v rozsahu nutném k vyřízení vaší poptávky. Na webu nepoužíváme analytické ani reklamní cookies.")}</p>
+<p class="lead">${nb("Osobní údaje zpracováváme jen v rozsahu nutném k vyřízení vaší poptávky. Na webu nepoužíváme žádné cookies. Návštěvnost měříme anonymně službou Vercel Web Analytics, která cookies neukládá a neidentifikuje konkrétní osoby.")}</p>
 <h2>Kdo údaje zpracovává</h2><p>${nb((c ? "Správci osobních údajů jsou " : "Správcem osobních údajů je ") + who + ". Kontakt: ")}<a href="mailto:${SITE.email}">${SITE.email}</a>, ${SITE.phones[0].label}.</p>
 <h2>Jaké údaje a proč</h2><p>${nb("Když nám pošlete poptávku přes formulář, zpracujeme jméno a název firmy, e-mail, telefon (pokud ho vyplníte), text zprávy a přiložené soubory. Údaje použijeme jen k odpovědi na poptávku a k přípravě nabídky. Právním základem je jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR).")}</p>
 <h2>Jak dlouho údaje uchováváme</h2><p>${nb("Po dobu vyřizování poptávky. Pokud nedojde ke spolupráci, poptávku smažeme nejpozději do 2 let. Pokud spolupráce vznikne, uchováváme údaje po dobu, kterou ukládají účetní a daňové předpisy.")}</p>
 <h2>Kdo další k údajům má přístup</h2><ul>
 <li><b>FormSubmit</b> (formsubmit.co) – ${nb("služba, která obsah formuláře doručí na náš e-mail.")}</li>
-<li><b>Vercel Inc.</b> – ${nb("poskytovatel hostingu, na kterém web běží.")}</li>
+<li><b>Vercel Inc.</b> – ${nb("poskytovatel hostingu, na kterém web běží, a anonymního měření návštěvnosti bez cookies.")}</li>
 <li>${nb("Poskytovatel naší e-mailové schránky, ve které poptávky ukládáme.")}</li></ul>
 <p>${nb("Někteří z těchto poskytovatelů sídlí mimo Evropskou unii (USA). Předání probíhá na základě standardních smluvních doložek nebo rámce pro ochranu osobních údajů mezi EU a USA.")}</p>
 <h2>Vaše práva</h2><p>${nb("Máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stačí napsat na")} <a href="mailto:${SITE.email}">${SITE.email}</a>. ${nb("Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz).")}</p>
