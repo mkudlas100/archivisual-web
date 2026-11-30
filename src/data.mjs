@@ -68,6 +68,7 @@ export const HERO = ["2026_Oikoi_Barrandov_EXT_08", "2026_Oikoi_Kreslice_EXT_05"
 
 // Videa (static/video): mp4 zmenšené pro web + plakát webp. p = projekt, ke kterému video patří.
 export const VIDEOS = [
+  { id: "interiery-pro-developery", t: "Interiéry pro developerské projekty", m: "Archivisual · 2026 · video prezentace", p: null, home: true },
   { id: "scenografie-cesky-krumlov", t: "Scénografie – Český Krumlov", m: "Archivisual · 2023 · animace", p: "2023_Archivisual_Scenografie" },
   { id: "vgp-porto-vila-nova-de-gaia", t: "VGP Park Vila Nova de Gaia", m: "VGP · 2026 · animace", p: null },
 ];
