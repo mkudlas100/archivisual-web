@@ -201,8 +201,9 @@ const card = (w, i, extra, count) => `<figure class="card" tabindex="0" data-c="
   <div class="ph">${w.p.slug ? `<div class="acts"><button type="button" class="a-prev">Náhled</button><a href="${pUrl(w.p)}">Celý projekt</a></div>` : ""}${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", vizualizace pro " + w.k : ", 3D vizualizace") + (w.y ? ", " + w.y : ""), { sizes: WHITE ? "(max-width:700px) 100vw, 34vw" : "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw", extra: w.pos ? ` style="object-position:${w.pos}"` : "" })}</div>
   <figcaption><b>${esc(w.t)}</b><span>${esc(meta(w) || CATS[w.c])}${count && w.p.slug ? ` · ${WORK.filter(x => x.p === w.p).length} vizualizací` : ""}</span></figcaption>
 </figure>`;
+const vcard = v => `<figure class="card vcard" data-c="int"><div class="ph"><div class="acts"><a href="/#svc-video">Video a animace</a></div><video autoplay muted loop playsinline preload="metadata" poster="/video/${v.id}.webp" src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><span class="vbadge" aria-hidden="true">▶ Video</span></div><figcaption><b>${esc(v.t)}</b><span>Video · 30 s</span></figcaption></figure>`;
 const row = (w, i, extra) => `<div class="row" role="button" tabindex="0" data-c="${w.c}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-thumb="${thumb(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}"><span class="n">AV/${String(i + 1).padStart(3, "0")}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.k || "—")}</span><span class="muted">${CATS[w.c]}</span><span class="y">${w.y || ""}</span></div>`;
-function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfolio", count = false } = {}) {
+function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfolio", count = false, video = null } = {}) {
   const counts = Object.keys(CATS).map(k => [k, items.filter(([w]) => w.c === k).length]).filter(([, n]) => n);
   return `<div data-gallery>
   <div class="work-head"><${heading}>${title}</${heading}>
@@ -211,7 +212,7 @@ function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfo
       ${list ? '<div class="views" role="group" aria-label="Zobrazení"><button class="chip" data-view="grid" aria-pressed="true">Mřížka</button><button class="chip" data-view="list" aria-pressed="false">Seznam</button></div>' : ""}
     </div>
   </div>
-  <div class="grid">${items.map(([w, i], k) => card(w, i, more && k >= more, count)).join("")}</div>
+  <div class="grid">${items.map(([w, i], k) => card(w, i, more && k >= more, count) + (video && k === Math.floor(items.length / 2) - 1 ? vcard(video) : "")).join("")}</div>
   ${list ? `<div class="list" hidden>${items.map(([w, i], k) => row(w, i, more && k >= more)).join("")}</div>` : ""}
   ${more ? `<div class="more"><button class="btn" type="button">Zobrazit další vizualizace (${items.length - more})</button></div>` : ""}
 </div>`;
@@ -236,7 +237,7 @@ async function home() {
   <div class="stage-cap"><span id="stageCap">${esc(WORK[HERO[0]].t + " — " + meta(WORK[HERO[0]]))}</span><span class="dots" id="stageDots">${HERO.map((_, n) => `<button type="button" aria-label="Snímek ${n + 1}"${n ? "" : ' class="on"'}></button>`).join("")}</span></div>
 </section>
 <section class="wrap"><div class="intro rv"><h2>Co děláme</h2><p class="big">${nb("Spojujeme architekturu a grafiku. Pomáháme vyprávět příběh projektu světlem, kompozicí a pohledem člověka,")} <em>${nb("který v domě bude jednou žít.")}</em></p></div></section>
-<section class="wrap" id="prace" style="padding-top:0">${gallery(COVERS.map(i => [WORK[i], i]), { list: false, title: "Vybrané projekty", count: true })}<div class="more-projects"><a class="btn" href="/projekty">Všechny projekty (${PROJECT_PAGES.length}) <span aria-hidden="true">→</span></a></div></section>
+<section class="wrap" id="prace" style="padding-top:0">${gallery(COVERS.map(i => [WORK[i], i]), { list: false, title: "Vybrané projekty", count: true, video: VIDEOS.find(v => v.id === "interiery-pro-developery") })}<div class="more-projects"><a class="btn" href="/projekty">Všechny projekty (${PROJECT_PAGES.length}) <span aria-hidden="true">→</span></a></div></section>
 
 <section class="wrap" id="studie" style="padding-top:0">
   <p class="sec-h">Případové studie</p>
