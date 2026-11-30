@@ -133,5 +133,114 @@
     "text": "Vizualizace a fotozákresy ukážou, jak bude projekt zapadat do krajiny, dřív než se začne stavět."
    }
   ]
+ },
+ {
+  "id": "2026-12-lihovarska",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2020_Archivisual_Lihovarska_EXT_04_ai",
+    "kick": "Lihovarská · Praha",
+    "title": "Lihovarská",
+    "sub": "Cihla, ocel a industriální minulost místa."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-barrandov",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_Oikoi_Barrandov_EXT_08_v01",
+    "kick": "Oikoi · Praha",
+    "title": "Barrandov",
+    "sub": "Terasové domy, park a zelené střechy v jednom souboru."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-ichtys",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2018_BogleArchitects_Ichtys_EXT_02_ai",
+    "kick": "Bogle Architects · Praha",
+    "title": "Ichtys",
+    "sub": "Prosklená věž nad zeleným vnitroblokem.",
+    "pos": "50% 0%"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-nalukach",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_JKH_NaLukach_EXT_02_v01",
+    "kick": "JKH · 2026",
+    "title": "Na Lukách",
+    "sub": "Dřevěné fasády v podzimní krajině."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-bilbao",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_VGP_Bilbao_EXT_02",
+    "kick": "VGP · Bilbao",
+    "title": "Přístav<br>v Bilbau",
+    "sub": "Světlé haly s ocelovou konstrukcí v proměněném přístavu."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-jinonice",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2024_Archivisual_Jinonice_EXT_05_ai",
+    "kick": "Rezidenční projekt · Praha",
+    "title": "Jinonice",
+    "sub": "Bílé vily v zahradách se vzrostlými stromy."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-stodola",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2022_OKPyrus_Stodola_EXT_02_ai",
+    "kick": "OK Pyrus · 2022",
+    "title": "Roubenka<br>Stodola",
+    "sub": "Dřevěná stodola předělaná na bydlení."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-kreslice",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2026_Oikoi_Kreslice_EXT_02_v01",
+    "kick": "Oikoi · Praha",
+    "title": "Křeslice",
+    "sub": "Oblé terasové domy v krajině plné trav."
+   }
+  ]
+ },
+ {
+  "id": "2026-12-scenografie",
+  "slides": [
+   {
+    "type": "cover",
+    "img": "2023_Archivisual_Scenografie_EXT_09_ai",
+    "kick": "Scénografie · Český Krumlov",
+    "title": "Pódium<br>v parku",
+    "sub": "Několik nálad jedné scény, od koncertu po show."
+   }
+  ]
  }
 ]
