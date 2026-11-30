@@ -11,13 +11,15 @@ export default async function handler(req, res) {
   const b = req.body || {};
   const fail = (code, msg) => isJson ? res.status(code).json({ ok: false, error: msg }) : res.redirect(303, "/kontakt?chyba=1#form");
 
-  if (b._honey) return isJson ? res.status(200).json({ ok: true }) : res.redirect(303, "/dekujeme"); // robot
+  // Skryté pole proti robotům: prohlížeč ho někdy vyplní sám, proto poptávku neztrácíme, jen označíme.
+  const suspect = !!String(b._honey || "").trim();
   const name = String(b.name || b["Jméno"] || "").trim().slice(0, 200);
   const email = String(b.email || "").trim().slice(0, 200);
   const phone = String(b.phone || b["Telefon"] || "").trim().slice(0, 60);
   const service = String(b.service || b["Služba"] || "").trim().slice(0, 120);
   const message = String(b.message || b["Zpráva"] || "").trim().slice(0, 8000);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) return fail(400, "Vyplňte jméno, e-mail a zprávu.");
+  console.log("poptavka", JSON.stringify({ json: isJson, suspect, hasName: !!name, hasEmail: !!email, msgLen: message.length, files: Array.isArray(b.files) ? b.files.length : 0 }));
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) { console.warn("poptavka: chybí údaje"); return fail(400, "Vyplňte jméno, e-mail a zprávu."); }
 
   let attachments = [];
   if (Array.isArray(b.files)) {
@@ -44,10 +46,11 @@ ${attachments.length ? `<p style="font-family:Arial,sans-serif;color:#666">Pří
     body: JSON.stringify({
       from: process.env.MAIL_FROM || "Archivisual web <poptavka@archivisual.cz>",
       to: [TO], reply_to: email,
-      subject: `Poptávka z webu: ${name}${service ? " – " + service : ""}`,
+      subject: `${suspect ? "[možná spam] " : ""}Poptávka z webu: ${name}${service ? " – " + service : ""}`,
       html, text, attachments: attachments.length ? attachments : undefined,
     }),
   });
   if (!r.ok) { console.error("Resend", r.status, await r.text()); return fail(502, "E-mail se nepodařilo odeslat. Zkuste to prosím znovu nebo napište na " + TO + "."); }
+  console.log("poptavka: odesláno", r.status);
   return isJson ? res.status(200).json({ ok: true }) : res.redirect(303, "/dekujeme");
 }
