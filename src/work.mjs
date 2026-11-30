@@ -589,7 +589,6 @@ export const PROJECTS = [
 {
 "id": "2023_Archivisual_DesertVillas",
 "t": "Pouštní vily",
-"slug": "pousti-vily",
 "desc": "Nízké vily se šikmými střechami mezi kameny a suchými keři. Teplé ranní světlo, ptáci nad krajinou a klid otevřené pouště.",
 "k": "",
 "y": 2023
@@ -597,7 +596,6 @@ export const PROJECTS = [
 {
 "id": "2023_Archivisual_Museum",
 "t": "Muzeum",
-"slug": "muzeum",
 "desc": "Pavilon s převislou střechou a prosklenou fasádou mezi borovicemi. Měkké světlo lesa a cestička, která návštěvníka vede ke vstupu.",
 "k": "",
 "y": 2023
@@ -2674,7 +2672,8 @@ export const PHOTOS = [
 "y": 2018,
 "k": "Bogle Architects",
 "c": "ext",
-"top": true
+"top": true,
+"pos": "50% 0%"
 },
 {
 "f": "2018_BogleArchitects_Ichtys_EXT_03",
@@ -3506,7 +3505,7 @@ export const PHOTOS = [
 "y": 2020,
 "k": "Bogle Architects",
 "c": "ext",
-"top": true
+"top": false
 },
 {
 "f": "2020_BogleArchitects_Rugby_EXT_04_ai",
@@ -3530,7 +3529,7 @@ export const PHOTOS = [
 "y": 2020,
 "k": "Bogle Architects",
 "c": "ext",
-"top": false
+"top": true
 },
 {
 "f": "2023_Archivisual_CarneaInterior_INT_16_ai",

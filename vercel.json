@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/projekty/pousti-vily",
+      "destination": "/portfolio",
+      "permanent": false
+    },
+    {
+      "source": "/projekty/muzeum",
+      "destination": "/portfolio",
+      "permanent": false
+    },
+    {
       "source": "/projekty/nove-dvory",
       "destination": "/projekty",
       "permanent": false

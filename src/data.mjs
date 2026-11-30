@@ -32,7 +32,7 @@ export const CATS = { ext: "Exteriér", int: "Interiér", air: "Letecké a nadhl
 import { PROJECTS, PHOTOS } from "./work.mjs";
 const BY_ID = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 // t = název projektu, k = klient (Bogle Architects atd.), y = rok, c = kategorie, home = výběr top 10, p = projekt
-const ALL = PHOTOS.map(w => ({ f: w.f, file: w.f, t: BY_ID[w.p].t, k: w.k, y: w.y, c: w.c, home: w.top, p: BY_ID[w.p] }));
+const ALL = PHOTOS.map(w => ({ f: w.f, file: w.f, t: BY_ID[w.p].t, k: w.k, y: w.y, c: w.c, home: w.top, pos: w.pos, p: BY_ID[w.p] }));
 // top 10 střídat po projektech (ať nejsou stejné projekty vedle sebe), pak zbytek od nejnovějších
 const spread = list => { const g = new Map(); list.forEach(w => { if (!g.has(w.p)) g.set(w.p, []); g.get(w.p).push(w); }); const out = []; while (out.length < list.length) for (const a of g.values()) if (a.length) out.push(a.shift()); return out; };
 export const WORK = [...spread(ALL.filter(w => w.home)), ...spread(ALL.filter(w => !w.home))];
@@ -65,7 +65,7 @@ export const COVERS = [
   "2023_Archivisual_CarneaInterior_INT_16_ai", "2026_Oikoi_Kreslice_EXT_02", "2024_Archum_Nymburk_EXT_11_v02",
   "2024_Krupa_Smolnice_EXT_06", "2026_VGP_Bilbao_EXT_02", "2020_BogleArchitects_ExchangeHouse_EXT_02_ai",
   "2020_Archivisual_Lihovarska_EXT_04_ai", "2026_Archivisual_Zvonkova_EXT_05", "2026_VGP_LeVerriere_EXT_08",
-  "2025_Archum_CimiceDrahan_EXT_01_v03", "2022_OKPyrus_Stodola_EXT_02_ai", "2020_BogleArchitects_Rugby_EXT_03_ai",
+  "2025_Archum_CimiceDrahan_EXT_01_v03", "2022_OKPyrus_Stodola_EXT_02_ai", "2020_BogleArchitects_Rugby_EXT_06_ai",
   "2025_VGP_Velizy_EXT_03", "2020_Oikoi_SkodaBooth_INT_02", "2025_Archum_VRT_EXT_03_v03",
   "2023_Archivisual_Scenografie_EXT_09_ai", "2022_VGP_Erfurt3_EXT_06", "2018_BogleArchitects_Ichtys_EXT_02_ai",
   "2026_Krupa_KlinikaZasov_EXT_03_v02", "2023_Archivisual_Museum_EXT_01_ai", "2026_VGP_DesGraves_EXT_02",
