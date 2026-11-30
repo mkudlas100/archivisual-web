@@ -386,3 +386,12 @@ footer.site nav{display:flex;gap:10px 22px;flex-wrap:wrap}
 @keyframes av-b2{0%,60%,100%{transform:none}15%{transform:translate(2.4px,-1.8px)}30%{transform:translate(-.8px,.6px)}45%{transform:translate(1.3px,-1px)}}
 @keyframes av-b3{0%,60%,100%{transform:none}15%{transform:translate(-2.4px,1.8px)}30%{transform:translate(.8px,-.6px)}45%{transform:translate(-1.3px,1px)}}
 @keyframes av-b4{0%,60%,100%{transform:none}15%{transform:translate(2.4px,1.8px)}30%{transform:translate(-.8px,-.6px)}45%{transform:translate(1.3px,1px)}}
+
+/* videa */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(12px,1.6vw,24px)}
+.vid{margin:0}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#17191B;object-fit:cover}
+.vid figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:var(--s-s)}
+.vid figcaption span{color:var(--mute)}
+.svc-vids{margin-top:20px}
+.pgal+.vids,.vids:has(+.sgal){margin-bottom:24px}

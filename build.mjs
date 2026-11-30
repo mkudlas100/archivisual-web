@@ -2,7 +2,7 @@
 // Na Vercelu si skript stáhne fotky ze současného úložiště (becdn) a uloží je k webu.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SITE, CATS, WORK, MAIN, HOME_N, EXTRA, HERO, COVERS, SERVICES, CLIENTS, TESTIMONIALS, PROJECT_PAGES } from "./src/data.mjs";
+import { SITE, CATS, WORK, MAIN, HOME_N, EXTRA, HERO, COVERS, VIDEOS, SERVICES, CLIENTS, TESTIMONIALS, PROJECT_PAGES } from "./src/data.mjs";
 import { readFileSync, existsSync } from "node:fs";
 import { OLD_POSTS } from "./src/posts-old.mjs";
 import { NEW_POSTS } from "./src/posts-new.mjs";
@@ -213,6 +213,7 @@ function gallery(items, { more = 0, list = true, heading = "h2", title = "Práce
 </div>`;
 }
 const projCard = (p, n = 0) => { const [w] = p.items.find(([x]) => x.home) || p.items[0]; return `<a class="pcard rv" href="${pUrl(p)}"><div class="ph">${pic(wBase(w), p.t + " – vizualizace", { sizes: "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" })}</div><div class="pc-t"><h3>${esc(p.t)}</h3><span>${esc([p.k, p.y].filter(Boolean).join(", "))}</span></div><p>${nb(esc(p.desc.split(". ")[0].replace(/\.$/, "")))}.</p><span class="pc-n">${p.items.length} vizualizací</span></a>`; };
+const videoFig = v => `<figure class="vid"><video controls preload="none" playsinline poster="/video/${v.id}.webp" src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><figcaption><b>${esc(v.t)}</b><span>${esc(v.m)}</span></figcaption></figure>`;
 const postCard = p => `<a class="post" href="/${p.slug}"><div class="ph">${pic(blogBase(p), p.title, { sizes: "(max-width:700px) 100vw, 33vw" })}</div><span class="tg">${p.tags.join(" · ")}</span><h3>${nb(esc(p.title))}</h3><p>${nb(esc(p.desc))}</p></a>`;
 
 /* ---------- stránky ---------- */
@@ -243,7 +244,7 @@ async function home() {
 </section>
 <section class="wrap" id="sluzby" style="padding-top:0">
   <div class="two-col rv" style="margin-bottom:clamp(32px,5vw,64px)"><h2>Služby</h2><p class="big" style="font-size:var(--s-l);max-width:40ch">${nb("Od první skici po prodejní kampaň. Každou zakázku stavíme na míru, ať jde o jeden pokoj, nebo celý obytný soubor.")}</p></div>
-  <div class="svc">${SERVICES.map((s, i) => `<details${i ? "" : " open"}><summary><h3>${s[0]}</h3><i aria-hidden="true">+</i></summary><div class="body"><span></span><div><p>${nb(s[1])}</p>${s[2].length ? `<p class="svc-links">${s[2].map(([u, l]) => `<a href="${u}">${l}</a>`).join("")}</p>` : ""}${EXTRA[i] ? `<div class="sgal svc-gal" id="${EXTRA[i].id}">${EXTRA[i].items.map(n => { const w = WORK[n]; return `<figure data-full="${full(w)}" data-t="${esc(w.t)}" data-m="${esc([w.k, w.y, CATS[w.c]].filter(Boolean).join(" — "))}"${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""}>${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", " + w.k : ""), { sizes: "(max-width:760px) 50vw, 20vw" })}<figcaption>${esc(w.t)}</figcaption></figure>`; }).join("")}</div>` : ""}</div></div></details>`).join("")}</div>
+  <div class="svc">${SERVICES.map((s, i) => `<details${i ? "" : " open"}><summary><h3>${s[0]}</h3><i aria-hidden="true">+</i></summary><div class="body"><span></span><div><p>${nb(s[1])}</p>${s[2].length ? `<p class="svc-links">${s[2].map(([u, l]) => `<a href="${u}">${l}</a>`).join("")}</p>` : ""}${(i === 2 ? `<div class="vids svc-vids">${VIDEOS.map(videoFig).join("")}</div>` : "")}${EXTRA[i] ? `<div class="sgal svc-gal" id="${EXTRA[i].id}">${EXTRA[i].items.map(n => { const w = WORK[n]; return `<figure data-full="${full(w)}" data-t="${esc(w.t)}" data-m="${esc([w.k, w.y, CATS[w.c]].filter(Boolean).join(" — "))}"${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""}>${pic(wBase(w), w.t + " – " + CATS[w.c].toLowerCase() + (w.k ? ", " + w.k : ""), { sizes: "(max-width:760px) 50vw, 20vw" })}<figcaption>${esc(w.t)}</figcaption></figure>`; }).join("")}</div>` : ""}</div></div></details>`).join("")}</div>
   <div class="dev">
     <div><h3>Developerský servis</h3><p class="muted">${nb("Kromě vizualizací pomáháme s prodejem malých i velkých projektů.")}</p></div>
     <div><h3>Web a SEO</h3><p>${nb("Přehledná prezentace nemovitosti a bytových jednotek. Postaráme se, aby byl web vidět.")}</p></div>
@@ -348,6 +349,7 @@ async function project(p, idx) {
 <section class="study-cover">${pic(wBase(cw), p.t + " – úvodní vizualizace", { lazy: false, sizes: "100vw" })}<div class="in wrap"><p class="kick">${esc([p.k, p.y].filter(Boolean).join(" · ")) || "Archivisual"}</p><h1>${esc(p.t)}</h1></div></section>
 <div class="wrap"><div class="sfacts">${[[p.items.length, "vizualizací"], [p.y, "rok"], [p.k, "klient"], [cats, "typ záběrů", 1]].filter(f => f[0]).map(([a, b, sm]) => `<div><b${sm ? ' class="sm"' : ""}>${esc(a)}</b><span>${b}</span></div>`).join("")}</div></div>
 <section class="wrap"><div class="two-col"><h2>Atmosféra</h2><div><p class="big">${nb(esc(p.desc))}</p>${p.id === "2026_LivingSolutions_Kosicka" ? `<p style="margin-top:24px"><a class="btn" href="/studie/kosicka-courtyard">Případová studie Košická Courtyard</a></p>` : ""}</div></div></section>
+${VIDEOS.filter(v => v.p === p.id).length ? `<section class="wrap" style="padding-top:0"><div class="vids">${VIDEOS.filter(v => v.p === p.id).map(videoFig).join("")}</div></section>` : ""}
 <section class="wrap" style="padding-top:0"><div class="sgal pgal">${rest.length > 1 ? `<div class="scol">${rest.map(it => fig(it)).join("")}</div>` : rest.map(it => fig(it, true)).join("")}</div></section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><div class="work-head"><h2 style="font-size:var(--s-xl)">Další projekty</h2><a class="btn" href="/projekty">Všechny projekty</a></div><div class="pcards">${others.map(o => projCard(o)).join("")}</div></section>`;
   return page({ path: url, cur: "/projekty", dark: true, title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",

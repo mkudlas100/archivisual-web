@@ -66,10 +66,15 @@ export const COVERS = ["2026_Oikoi_Barrandov_EXT_08", "2026_LivingSolutions_Kosi
   "2026_VGP_DesGraves_EXT_02", "2022_VGP_Leipzig_EXT_02"].map(f => { const i = pick(f); if (i < 0) throw new Error("Chybí titulní fotka " + f); return i; });
 export const HERO = ["2026_Oikoi_Barrandov_EXT_08", "2026_Oikoi_Kreslice_EXT_05", "2026_JKH_NaLukach_EXT_02", "2025_Archum_VRT_EXT_03_v03", "2024_Krupa_Smolnice_EXT_05"].map(pick).filter(i => i >= 0);
 
+// Videa (static/video): mp4 zmenšené pro web + plakát webp. p = projekt, ke kterému video patří.
+export const VIDEOS = [
+  { id: "scenografie-cesky-krumlov", t: "Scénografie – Český Krumlov", m: "Archivisual · 2023 · animace", p: "2023_Archivisual_Scenografie" },
+  { id: "vgp-porto-vila-nova-de-gaia", t: "VGP Park Vila Nova de Gaia", m: "VGP · 2026 · animace", p: null },
+];
 export const SERVICES = [
   ["Exteriérové vizualizace", "Budovy a krajina ve všech fázích projektu, od soutěžního návrhu po prodejní kampaň. Hlídáme každý detail i denní dobu, která stavbě nejvíc sluší.", [["/portfolio#ext", "Ukázky exteriérů"], ["/studie/kosicka-courtyard", "Studie Košická Courtyard"]]],
   ["Interiérové vizualizace", "Realistické interiéry, ve kterých si klient představí, jak bude prostor žít. Materiály, světlo a vybavení podle návrhu architekta.", [["/portfolio#int", "Ukázky interiérů"], ["/studie/vrsovice-interier", "Studie bytu ve Vršovicích"]]],
-  ["Video prezentace a animace", "Průlety, průchody a krátká videa pro web a sociální sítě, která srozumitelně vysvětlí celý projekt.", []],
+  ["Video prezentace a animace", "Průlety, průchody a krátká videa pro web a sociální sítě, která srozumitelně vysvětlí celý projekt.", [["/projekty/scenografie", "Scénografie Český Krumlov"]]],
   ["Letecké záběry a fotozákresy", "Pořídíme letecké snímky pozemku a stavbu do nich přesně zakreslíme. Víme, jaké záběry pro zákres potřebujete.", [["/fotozakres-stavby", "Jak vzniká fotozákres"]]],
   ["Virtuální prohlídky", "Z vizualizací vytvoříme 360° interaktivní prohlídku. Klient si prostory projde online z pohodlí domova.", [["/virtualni-prohlidka-360", "Jak vzniká prohlídka 360°"]]],
   ["Virtuální staging", "Prázdný nebo zastaralý byt zařídíme ve vizualizaci, aby si kupující dokázal představit svůj budoucí domov.", [["/virtualni-staging", "Článek o virtuálním stagingu"]]],
