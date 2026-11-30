@@ -237,11 +237,8 @@ async function home() {
   <div class="stage-cap"><span id="stageCap">${esc(WORK[HERO[0]].t + " — " + meta(WORK[HERO[0]]))}</span><span class="dots" id="stageDots">${HERO.map((_, n) => `<button type="button" aria-label="Snímek ${n + 1}"${n ? "" : ' class="on"'}></button>`).join("")}</span></div>
 </section>
 <section class="wrap"><div class="intro rv"><h2>Co děláme</h2><p class="big">${nb("Spojujeme architekturu a grafiku. Pomáháme vyprávět příběh projektu světlem, kompozicí a pohledem člověka,")} <em>${nb("který v domě bude jednou žít.")}</em></p></div></section>
-<section class="wrap" id="prace" style="padding-top:0">${gallery(COVERS.map(i => [WORK[i], i]), { list: false, title: "Vybrané projekty", count: true })}</section>
-<section class="wrap" id="projekty" style="padding-top:0">
-  <div class="work-head"><h2>Projekty</h2><a class="btn" href="/projekty">Všechny projekty (${PROJECT_PAGES.length})</a></div>
-  <div class="pcards">${PROJECT_PAGES.slice(0, 6).map(p => projCard(p)).join("")}</div>
-</section>
+<section class="wrap" id="prace" style="padding-top:0">${gallery(COVERS.map(i => [WORK[i], i]), { list: false, title: "Vybrané projekty", count: true })}<div class="more-projects"><a class="btn" href="/projekty">Všechny projekty (${PROJECT_PAGES.length}) <span aria-hidden="true">→</span></a></div></section>
+
 <section class="wrap" id="studie" style="padding-top:0">
   <p class="sec-h">Případové studie</p>
   <a class="case rv" href="/studie/${k.slug}"><div class="media">${pic(sBase("kosicka-007.jpg"), "Vnitřní dvůr rezidence Košická ve zlaté hodině", { sizes: "(max-width:860px) 100vw, 60vw" })}</div><div><p class="kick">${k.kicker}</p><h3>${k.title}</h3><p>${nb(k.lead)} ${nb("Osm vizualizací se scénami ze života obyvatel.")}</p><span class="btn">Prohlédnout studii</span></div></a>
