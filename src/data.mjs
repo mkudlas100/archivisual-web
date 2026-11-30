@@ -139,6 +139,14 @@ export const PROJECT_LINKS = {
     note: "Projekt se právě realizuje. Zastupitelstvo Prahy schválilo nový stadion RC Tatra Smíchov v říjnu 2025 a v červenci 2026 rada města vybrala zhotovitele rekonstrukce areálu.",
     links: [["Schváleno: Tatra bude mít nový stadion", "https://www.rugbyunion.cz/novinky/schvaleno-tatra-bude-mit-novy-stadion", "Česká rugbyová unie"], ["Praha zrekonstruuje areál RC Tatra Smíchov", "https://www.archiweb.cz/n/domaci/praha-zrekonstruuje-areal-rc-tatra-smichov-prace-budou-stat-252-7-milionu-kc", "ArchiWeb"]],
   },
+  "vrt": {
+    note: "Vizualizace návrhu, který v otevřené architektonické soutěži Správy železnic na terminál Kořenice – Bečváry na trati VRT Střední Čechy získal 2. cenu (tým AREP – ARCHUM – AREP Architectes, 2025).",
+    links: [["Terminál Kořenice – Bečváry VRT: výsledky soutěže", "https://www.cka.cz/souteze/databaze/rs-1-vrt-poricany-svetla-nad-sazavou-architektonicka-soutez-terminalu-korenice-becvary-vrt", "Česká komora architektů"], ["Terminál Kořenice – Bečváry: 2. místo", "https://vrtky.cz/architektura/terminal-korenice-becvary-vrt/2.-misto", "vrtky.cz (Správa železnic)"]],
+  },
+  "cimice-drahan": {
+    note: "Vizualizace k urbanistické studii proměny Čimic v Praze 8. Studii představila veřejnosti výstava v obchodním centru Draháň (září 2026).",
+    links: [["Výstava urbanistické studie představuje proměnu Čimic", "https://prahatv.eu/zprava/vystava-urbanisticke-studie-predstavuje-promenu-cimic/", "Praha TV"]],
+  },
   "zvonkova": {
     note: "Vizualizace používá developer k prodeji bytů v projektu Srdcovka Zvonková na Šumavě.",
     links: [["Srdcovka Zvonková", "https://www.srdcovkazvonkova.cz/", "web projektu"]],
