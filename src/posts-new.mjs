@@ -40,7 +40,7 @@ slug: "jak-probiha-tvorba-3d-vizualizace",
 date: "2026-10-27",
 title: "Jak probíhá tvorba 3D vizualizace a jaké podklady připravit",
 desc: "Od zaslání výkresů po hotové obrázky: jednotlivé kroky tvorby architektonické vizualizace a seznam podkladů, které nám ušetří čas.",
-img: IMG + "c2f5dad8feae100ef630c137589d3b64/A-CAM-Front-Interactive-LightMix.jpg",
+img: "work:2026_JKH_NaLukach_EXT_02",
 tags: ["Postup"],
 faq: [
   ["V jakém formátu mám poslat model?", "Nejčastěji pracujeme s modely z Archicadu, Revitu, SketchUpu nebo s formáty DWG, IFC a FBX. Když model nemáte, postavíme ho z výkresů."],
@@ -57,10 +57,13 @@ body: `
 <p>Dodaný model upravíme pro vizualizaci. Doplníme detaily, které jsou v záběru vidět, a domodelujeme terén a okolí. U rezidenčního projektu na okraji Prahy jsme takto doplňovali model z Archicadu. Celý postup popisuje <a href="/pripadova-studie-rezidencni-projekt">případová studie</a>.</p>
 <h2>3. Kamery a nálada</h2>
 <p>Navrhneme několik variant záběrů. Spolu vybereme nejlepší úhly a kompozice a na moodboardu si ujasníme náladu: denní dobu, roční období, počasí a míru „života“ ve scéně.</p>
+{{FOTO:2024_Archivisual_Jinonice_EXT_08_ai|Kamera a nálada: letecký pohled na rodinné domy v Jinonicích}}
 <h2>4. Světlo, materiály a stafáž</h2>
 <p>Každý záběr dostane vlastní nastavení světla, textur a stafáže: lidé, auta, stromy, nábytek. O tom, proč na světle tolik záleží, píšeme v článku <a href="/svetlo-a-stin-ve-vizualizacich">Světlo a stín ve vizualizacích</a>.</p>
+{{FOTO:2025_Corradini_Milano_INT_07|Světlo a materiály: interiér bytu Milano;;2026_LivingSolutions_Kosicka_INT_01|Stafáž dodá prostoru život: ložnice v projektu Košická}}
 <h2>5. Připomínky, výpočet a postprodukce</h2>
 <p>Pošleme pracovní náhledy a zapracujeme připomínky investora a architekta. Potom vizualizace vyrenderujeme ve vysokém rozlišení a v postprodukci doladíme barvy a atmosféru.</p>
+{{FOTO:2024_Archivisual_Jinonice_EXT_05_ai|Hotová vizualizace po postprodukci: Jinonice}}
 <h2>Co dostanete</h2>
 <p>Hotové obrázky v rozlišení pro web i tisk. Ze stejné scény lze pak připravit další pohledy, <a href="/virtualni-prohlidka-360">virtuální prohlídku 360°</a> nebo animaci.</p>`
 },

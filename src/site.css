@@ -395,3 +395,19 @@ footer.site nav{display:flex;gap:10px 22px;flex-wrap:wrap}
 .vid figcaption span{color:var(--mute)}
 .svc-vids{margin-top:20px}
 .pgal+.vids,.vids:has(+.sgal){margin-bottom:24px}
+
+/* obrázky v článku */
+.art-figs{display:grid;gap:14px;margin:28px 0 32px}
+.art-figs.n2{grid-template-columns:1fr 1fr}
+@media (max-width:640px){.art-figs.n2{grid-template-columns:1fr}}
+.art-figs figure{margin:0}
+.art-figs img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.art-figs figcaption{font-size:var(--s-s);color:var(--mute);margin-top:8px}
+/* galerie projektů: řádkové pořadí (priorita čte zleva doprava), jednotné náhledy 3:2 */
+.grid{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}
+.grid .card{margin:0}
+.grid .card .ph{aspect-ratio:3/2}
+.grid .card .ph picture{display:block;height:100%}
+.grid .card img{height:100%;object-fit:cover}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}

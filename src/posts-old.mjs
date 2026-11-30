@@ -52,12 +52,13 @@ body: `
 slug: "jak-3d-vizualizace-meni-svet",
 title: "Jak 3D vizualizace mění svět produktového designu",
 desc: "Co je 3D produktová vizualizace a proč šetří čas i peníze při vývoji a prezentaci produktů.",
-img: IMG + "68d2fc032a3ea73692ac521db3500129/WhatsApp-Image-2024-09-03-at-08-12-40.jpg",
+img: "work:2024_Archivisual_HodinkyKRR_PROD_06",
 tags: ["Produkty"],
 body: `
 <p class="lead">3D produktová vizualizace ukáže výrobek věrně a do detailu dřív, než vznikne první prototyp. Zrychluje vývoj, šetří náklady a usnadňuje prodej.</p>
 <h2>Co je 3D produktová vizualizace</h2>
 <p>Je to tvorba realistických trojrozměrných modelů, které zobrazují vzhled, textury a detaily produktu bez nutnosti ho fyzicky vyrobit. Využívá se ve fázi návrhu i při prezentaci hotových výrobků. Moderní rendering dnes vytváří obrazy téměř k nerozeznání od fotografie.</p>
+{{FOTO:2024_Archivisual_HodinkyKRR_PROD_02|Hodinky KRR: detail materiálů a odlesků;;2026_Archivisual_MKLuzkoviny_PROD_01|Polštáře MK Lůžkoviny: textura látky ve vizualizaci}}
 <h2>Výhody v produktovém designu</h2>
 <h3>Rychlejší návrh</h3>
 <p>Místo výroby prototypů lze okamžitě zkoušet různé barvy, materiály a detaily. Rozhodování je rychlejší a vývoj kratší. Profesionálové pracují například v programech Autodesk 3ds Max, Blender nebo SketchUp.</p>

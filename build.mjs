@@ -59,7 +59,11 @@ const pUrl = p => `/projekty/${p.slug}`;
 const thumb = w => `/${wBase(w)}.jpg`;
 const full = w => `/${wBase(w)}-2400.webp`;
 const sBase = f => `img/studie/${f.replace(/\.jpg$/, "")}`;
-const blogBase = p => p.img.startsWith("/img/studie/") ? sBase(p.img.split("/").pop()) : `img/blog/${p.slug}`;
+// obrázek článku může být i vizualizace z galerie: img: "work:<začátek názvu souboru>"
+const workPick = pre => { const w = WORK.find(x => x.f.startsWith(pre)); if (!w) throw new Error("Chybí vizualizace " + pre); return w; };
+const blogBase = p => p.img.startsWith("work:") ? wBase(workPick(p.img.slice(5))) : p.img.startsWith("/img/studie/") ? sBase(p.img.split("/").pop()) : `img/blog/${p.slug}`;
+// v textu článku: {{FOTO:soubor|popisek}} nebo {{FOTO:soubor1|popisek1;;soubor2|popisek2}} = obrázky z galerie
+const artFigs = html => html.replace(/\{\{FOTO:([^}]+)\}\}/g, (_, spec) => { const it = spec.split(";;").map(x => x.split("|")); return `<div class="art-figs n${it.length}">${it.map(([f, c]) => { const w = workPick(f.trim()); return `<figure>${pic(wBase(w), (c || w.t).trim(), { sizes: it.length > 1 ? "(max-width:700px) 100vw, 40vw" : "(max-width:900px) 100vw, 860px" })}<figcaption>${esc((c || w.t).trim())}</figcaption></figure>`; }).join("")}</div>`; });
 const blogImg = p => `/${blogBase(p)}.jpg`;
 // <picture> s WebP ve více velikostech; base = cesta bez přípony
 const pic = (base, alt, { sizes = "100vw", lazy = true, cls = "", extra = "" } = {}) =>
@@ -69,7 +73,7 @@ async function images() {
   await fs.cp("static", OUT, { recursive: true });
   await pool(WORK, 4, async w => { try { await fs.access(path.join(OUT, wBase(w) + ".jpg")); } catch { await variants(await fs.readFile(`photos/${w.f}.webp`), wBase(w)); } });
   const jobs = [];
-  for (const p of POSTS) if (!p.img.startsWith("/")) jobs.push([p.img.replace(CDN_RE, m => m + "iW=2400&iH=any/"), blogBase(p)]);
+  for (const p of POSTS) if (!p.img.startsWith("/") && !p.img.startsWith("work:")) jobs.push([p.img.replace(CDN_RE, m => m + "iW=2400&iH=any/"), blogBase(p)]);
   await pool(jobs, 6, ([u, b]) => fetchVariants(u, b));
   for (const w of WORK) await measure(wBase(w) + ".jpg");
   // fotky studií (originály ve static/img/studie)
@@ -93,7 +97,7 @@ const ld = (...nodes) => `<script type="application/ld+json">${JSON.stringify({ 
 const crumbsLd = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE.url + u })) });
 
 /* ---------- šablona ---------- */
-const NAV = [["/portfolio", "Práce"], ["/projekty", "Projekty"], ["/#studie", "Studie"], ["/#sluzby", "Služby"], ["/o-nas", "O nás"], ["/blog-archivisual", "Blog"]];
+const NAV = [["/portfolio", "Práce"], ["/projekty", "Projekty"], ["/#sluzby", "Služby"], ["/o-nas", "O nás"], ["/blog-archivisual", "Blog"]];
 const CTA = "Poptat vizualizaci";
 async function page({ path: p, title, desc, body, schema = "", image = "/img/og.jpg", home = false, cur = "", dark = false }) {
   const canonical = SITE.url + (p === "/" ? "/" : p);
@@ -129,8 +133,6 @@ ${home ? '<div class="pre" id="pre" aria-hidden="true"><span>Vizualizace od roku
   <nav>
     <a href="/">Úvod</a>
     <a href="/portfolio">Práce <small>${MAIN.length}</small></a>
-    <a href="/studie/kosicka-courtyard">Košická Courtyard</a>
-    <a href="/studie/vrsovice-interier">Byt ve Vršovicích</a>
     <a href="/#sluzby">Služby</a>
     <a href="/projekty">Projekty <small>${PROJECT_PAGES.length}</small></a>
     <a href="/blog-archivisual">Blog <small>${POSTS.length}</small></a>
@@ -318,7 +320,7 @@ async function post(p) {
 <div class="wrap"><div class="art-hero">${pic(blogBase(p), p.title, { lazy: false })}</div></div>
 <article class="art wrap">
   <p class="meta">Matěj Kudlička, 3D artist${date ? " · " + date : ""} · ${p.tags.join(", ")}</p>
-  <div class="prose">${nb(p.body).replace("{{CENIK}}", "")}</div>
+  <div class="prose">${artFigs(nb(p.body).replace("{{CENIK}}", ""))}</div>
   ${p.faq ? `<div class="faq"><h2 class="sec-h" style="margin:24px 0 8px">Časté otázky</h2>${p.faq.map(([q, a]) => `<details><summary>${nb(q)}</summary><p>${nb(a)}</p></details>`).join("")}</div>` : ""}
   <div class="author"><div><b>Matěj Kudlička</b><br><span class="muted">3D artist, Archivisual. Studio tvoří vizualizace od roku ${SITE.since}.</span></div></div>
   <div class="cta-box"><h2>Chystáte projekt?</h2><p>${nb("Pošlete nám výkresy nebo model a připravíme nabídku na míru.")}</p><a class="btn solid" href="#kontakt" style="justify-self:start">${CTA}</a></div>
