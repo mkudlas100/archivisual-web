@@ -3,6 +3,7 @@ const IMG = "https://cloud-1de12d.becdn.net/media/";
 export const OLD_POSTS = [
 {
 slug: "svetlo-a-stin-ve-vizualizacich",
+updated: "2026-10-27",
 title: "Světlo a stín ve vizualizacích",
 desc: "Jak světlo a stín vytvářejí atmosféru a realismus v interiérových, exteriérových i marketingových 3D vizualizacích.",
 img: IMG + "1b9fce71c3fb57db12ec4b6fe9fc2b2e/BA-10-.jpg",
@@ -29,6 +30,8 @@ body: `
 },
 {
 slug: "dosazeni-silneho-vizualniho-efektu",
+updated: "2026-10-27",
+seo: "Kontrast ve vizualizacích: jak dosáhnout silného efektu",
 title: "Kontrast ve vizualizacích: jak dosáhnout silného vizuálního efektu",
 desc: "Barevný, světelný a texturový kontrast ve 3D vizualizacích: jak zvýraznit klíčové prvky a upoutat pozornost diváka.",
 img: IMG + "11492997c52810ca0cecaa93b04fd825/Brno-office-logo.jpg",
@@ -50,8 +53,9 @@ body: `
 },
 {
 slug: "jak-3d-vizualizace-meni-svet",
+updated: "2026-11-30",
 title: "Jak 3D vizualizace mění svět produktového designu",
-desc: "Co je 3D produktová vizualizace a proč šetří čas i peníze při vývoji a prezentaci produktů.",
+desc: "Co je 3D produktová vizualizace a proč šetří čas i peníze: rychlejší vývoj bez prototypů, realistické materiály a snazší prodej, ukázáno na hodinkách KRR.",
 img: "work:2024_Archivisual_HodinkyKRR_PROD_06",
 tags: ["Produkty"],
 body: `
@@ -74,6 +78,7 @@ body: `
 },
 {
 slug: "pripadova-studie-rezidencni-projekt",
+updated: "2026-11-30",
 title: "Případová studie: 3D vizualizace rezidenčního projektu",
 desc: "Jak vznikly nadhledové a uliční vizualizace rezidenčního projektu Jinonice na okraji Prahy: od modelu z Archicadu po postprodukci.",
 img: "work:2024_Archivisual_Jinonice_EXT_09_ai",
@@ -103,6 +108,8 @@ body: `
 },
 {
 slug: "virtualni-staging",
+updated: "2026-10-27",
+seo: "Virtuální staging: rychlejší a dražší prodej nemovitosti",
 title: "Virtuální staging: jak urychlit a zhodnotit prodej nemovitosti",
 desc: "Klasický a virtuální staging nemovitostí, jejich vliv na rychlost a cenu prodeje a tipy, jak virtuální staging dělat dobře.",
 img: IMG + "d690cb9e40515ecbfad1bd025932521c/Konceptual-Hotel-Escalade.jpg",
@@ -124,6 +131,8 @@ body: `
 },
 {
 slug: "proc-developeri-investuji-do-3d-vizualizaci",
+updated: "2026-10-27",
+seo: "Proč developeři investují do 3D vizualizací: 5 důvodů",
 title: "5 důvodů, proč manažeři a developeři investují do 3D vizualizací",
 desc: "Vyšší hodnota projektu, rychlejší schvalování, snazší návrh, marketing a předprodej: proč se developerům vyplatí 3D vizualizace.",
 img: IMG + "101b1cf5594c224e43b577b215f4dfc2/Lisabon-Dcam.jpg",
@@ -144,6 +153,8 @@ body: `
 },
 {
 slug: "nespokojte-se-s-prumerem",
+updated: "2026-10-27",
+seo: "Nespokojte se s průměrem: vizualizace, které prodávají",
 title: "Nespokojte se s průměrem. Váš projekt si zaslouží být viděn v celé své kráse",
 desc: "Kolik tvoří vizualizace z rozpočtu developerského projektu a co za tuto investici získáte: hodnotu, emoce a rychlejší rozhodování kupujících.",
 img: IMG + "67e82201d697f0b5b1630af45736e619/Tooting-2-.jpg",
@@ -161,6 +172,8 @@ body: `
 },
 {
 slug: "jak-zlepsit-podnikani-diky-vizualizaci",
+updated: "2026-10-27",
+seo: "Jak zlepšit podnikání díky vizualizaci: 7 tipů",
 title: "Jak zlepšit své podnikání díky vizualizaci: 7 klíčových tipů",
 desc: "Jak vizualizace, videa a infografiky pomáhají v komunikaci s klienty, marketingu a prodeji. Praktické tipy pro firmy.",
 img: IMG + "a2150f5619dcd9b3f283dfd0bd2a771d/Think-Visual-Archivisual.jpg",

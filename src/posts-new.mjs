@@ -38,6 +38,8 @@ body: `
 {
 slug: "jak-probiha-tvorba-3d-vizualizace",
 date: "2026-10-27",
+updated: "2026-11-30",
+seo: "Jak probíhá tvorba 3D vizualizace a jaké připravit podklady",
 title: "Jak probíhá tvorba 3D vizualizace a jaké podklady připravit",
 desc: "Od zaslání výkresů po hotové obrázky: jednotlivé kroky tvorby architektonické vizualizace a seznam podkladů, které nám ušetří čas.",
 img: "work:2026_JKH_NaLukach_EXT_02",
@@ -99,6 +101,7 @@ body: `
 {
 slug: "virtualni-prohlidka-360",
 date: "2026-10-27",
+seo: "Virtuální prohlídka 360° z vizualizace: byt dřív, než se postaví",
 title: "Virtuální prohlídka 360° z vizualizace: projděte byt dřív, než se postaví",
 desc: "Jak vzniká virtuální prohlídka 360° z 3D vizualizací, k čemu slouží developerům a realitním makléřům a kde ji lze použít.",
 img: "/img/studie/vrsovice-002.jpg",

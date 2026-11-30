@@ -101,7 +101,10 @@ const SVC_IDS = ["svc-exterier", "svc-interier", "svc-video", "svc-letecke", "sv
 const SVC_MENU = [["svc-exterier", "Exteriéry"], ["svc-interier", "Interiéry"], ["svc-video", "Video a animace"], ["svc-prohlidky", "Virtuální prohlídky"], ["svc-produkty", "Produktové vizualizace"]];
 const NAV = [["/portfolio", "Portfolio"], ["/#sluzby", "Služby"], ["/o-nas", "O nás"], ["/blog-archivisual", "Blog"]];
 const CTA = "Poptat vizualizaci";
-async function page({ path: p, title, desc, body, schema = "", image = "/img/og.jpg", home = false, cur = "", dark = false }) {
+async function page({ path: p, title, desc, body, schema = "", image = "/img/og.jpg", home = false, cur = "", dark = false, noindex = false }) {
+  // titulek nejvýš ~62 znaků (jinak bez přípony značky), popis nejvýš 158 znaků (zkrátit na konci věty nebo slova)
+  if (title.length > 62 && title.endsWith(" | Archivisual")) title = title.slice(0, -14);
+  if (desc.length > 158) { const cut = desc.slice(0, 157); const dot = cut.lastIndexOf(". "); desc = dot > 100 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:–-]$/, "") + "…"; }
   const canonical = SITE.url + (p === "/" ? "/" : p);
   return `<!doctype html>
 <html lang="cs"${WHITE ? ' data-theme="light" data-variant="white"' : ""}>
@@ -110,7 +113,7 @@ async function page({ path: p, title, desc, body, schema = "", image = "/img/og.
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : ""}
+${NOINDEX || noindex ? '<meta name="robots" content="noindex, follow">' : ""}
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE.url}${image}"><meta property="og:locale" content="cs_CZ"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -269,7 +272,7 @@ async function home() {
   <div class="work-head"><h2 style="font-size:var(--s-xl)">Z blogu</h2><a class="btn" href="/blog-archivisual">Všechny články</a></div>
   <div class="posts">${NEW_POSTS.slice(0, 3).map(postCard).join("")}</div>
 </section>`;
-  return page({ path: "/", home: true, image: "/img/og.jpg", title: "Archivisual – architektonické 3D vizualizace, Praha", desc: `Pražské studio 3D vizualizací od roku ${SITE.since}. Exteriérové a interiérové vizualizace, animace, letecké záběry a virtuální prohlídky pro developery a architekty.`, body });
+  return page({ path: "/", home: true, image: "/img/og.jpg", title: "Archivisual – architektonické 3D vizualizace, Praha", desc: `Pražské studio 3D vizualizací od roku ${SITE.since}. Exteriérové a interiérové vizualizace, animace, letecké záběry a virtuální prohlídky pro developery a architekty.`, body, schema: ld({ "@type": "WebSite", "@id": SITE.url + "/#web", url: SITE.url + "/", name: "Archivisual", inLanguage: "cs", publisher: { "@id": SITE.url + "/#studio" } }) });
 }
 
 async function portfolio() {
@@ -314,7 +317,9 @@ async function blogIndex() {
 async function post(p) {
   const url = "/" + p.slug;
   const rel = POSTS.filter(x => x !== p && x.tags.some(t => p.tags.includes(t))).concat(POSTS.filter(x => x !== p)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-  const date = p.date ? new Date(p.date).toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const fmt = d => new Date(d).toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
+  const upd = p.updated || p.date;
+  const date = p.date ? fmt(p.date) + (p.updated && p.updated !== p.date ? " · aktualizováno " + fmt(p.updated) : "") : upd ? "aktualizováno " + fmt(upd) : "";
   const body = `
 <header class="page-head wrap"><nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><a href="/blog-archivisual">Blog</a></nav><h1>${nb(esc(p.title))}</h1></header>
 <div class="wrap"><div class="art-hero">${pic(blogBase(p), p.title, { lazy: false })}</div></div>
@@ -327,9 +332,9 @@ async function post(p) {
 </article>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><h2 class="sec-h">Související články</h2><div class="posts">${rel.map(postCard).join("")}</div></section>`;
   const nodes = [crumbsLd([["Úvod", "/"], ["Blog", "/blog-archivisual"], [p.title, url]]),
-    { "@type": "BlogPosting", headline: p.title, description: p.desc, image: SITE.url + blogImg(p), inLanguage: "cs", ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}), author: { "@type": "Person", name: "Matěj Kudlička", jobTitle: "3D artist", worksFor: { "@id": SITE.url + "/#studio" } }, publisher: { "@id": SITE.url + "/#studio" }, mainEntityOfPage: SITE.url + url }];
+    { "@type": "BlogPosting", headline: p.title, description: p.desc, image: SITE.url + blogImg(p), inLanguage: "cs", ...(p.date ? { datePublished: p.date } : {}), ...(upd ? { dateModified: upd } : {}), author: { "@type": "Person", name: "Matěj Kudlička", jobTitle: "3D artist", worksFor: { "@id": SITE.url + "/#studio" } }, publisher: { "@id": SITE.url + "/#studio" }, mainEntityOfPage: SITE.url + url }];
   if (p.faq) nodes.push({ "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
-  return page({ path: url, cur: "/blog-archivisual", title: `${p.title} | Archivisual`, desc: p.desc, body, image: blogImg(p), schema: ld(...nodes) });
+  return page({ path: url, cur: "/blog-archivisual", title: p.seo ? (p.seo.length <= 46 ? p.seo + " | Archivisual" : p.seo) : `${p.title} | Archivisual`, desc: p.desc, body, image: blogImg(p), schema: ld(...nodes) });
 }
 
 async function projectsIndex() {
@@ -354,7 +359,7 @@ async function project(p, idx) {
 ${VIDEOS.filter(v => v.p === p.id).length ? `<section class="wrap" style="padding-top:0"><div class="vids">${VIDEOS.filter(v => v.p === p.id).map(videoFig).join("")}</div></section>` : ""}
 <section class="wrap" style="padding-top:0"><div class="sgal pgal">${rest.length > 1 ? `<div class="scol">${rest.map(it => fig(it)).join("")}</div>` : rest.map(it => fig(it, true)).join("")}</div></section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><div class="work-head"><h2 style="font-size:var(--s-xl)">Další projekty</h2><a class="btn" href="/projekty">Všechny projekty</a></div><div class="pcards">${others.map(o => projCard(o)).join("")}</div></section>`;
-  return page({ path: url, cur: "/portfolio", title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
+  return page({ path: url, cur: "/portfolio", title: (t => t.length > 62 ? `${p.t} | 3D vizualizace Archivisual` : t)(`${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`), desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"], [p.t, url]]), { "@type": "CreativeWork", name: p.t, description: p.desc, ...(p.y ? { dateCreated: String(p.y) } : {}), creator: { "@id": SITE.url + "/#studio" }, ...(p.k ? { sourceOrganization: { "@type": "Organization", name: p.k } } : {}), image: p.items.map(([w]) => SITE.url + "/" + wBase(w) + ".jpg") }) });
 }
 
@@ -383,7 +388,7 @@ async function about() {
 async function kontakt() {
   const body = `<section class="wrap" style="padding-top:calc(130px + env(safe-area-inset-top,0px));padding-bottom:0"><nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><span>Kontakt</span></nav><h1 class="big">Kontakt</h1><p style="margin-top:16px;font-size:var(--s-l);font-weight:300">${nb("Ateliér v pražském Karlíně. Napište nám, zavolejte, nebo pošlete podklady přes formulář.")}</p></section>
 <section class="wrap" style="padding-bottom:0"><div class="work-head"><h2 style="font-size:var(--s-xl)">S kým budete mluvit</h2><a class="btn" href="/o-nas">Více o nás</a></div><p style="max-width:60ch;margin-bottom:clamp(24px,3vw,40px)">${nb(`Jsme malé studio, takže vám odpovídá přímo ten, kdo na vizualizacích pracuje. Vizualizace děláme od roku ${SITE.since}.`)}</p>${await teamBlock()}</section>`;
-  return page({ path: "/kontakt", cur: "/kontakt", title: "Kontakt | Archivisual", desc: `Kontakt na studio Archivisual: ${SITE.email}, ${SITE.phones.map(p => p.label).join(", ")}, ${SITE.address.street}, Praha 8 – Karlín.`, body, schema: ld(crumbsLd([["Úvod", "/"], ["Kontakt", "/kontakt"]])) });
+  return page({ path: "/kontakt", cur: "/kontakt", title: "Kontakt – ateliér 3D vizualizací v Praze 8 | Archivisual", desc: `Kontakt na studio Archivisual: ${SITE.email}, ${SITE.phones.map(p => p.label).join(", ")}, ${SITE.address.street}, Praha 8 – Karlín.`, body, schema: ld(crumbsLd([["Úvod", "/"], ["Kontakt", "/kontakt"]])) });
 }
 
 async function privacy() {
@@ -408,7 +413,7 @@ async function privacy() {
 }
 
 async function simple(p, title, h, text) {
-  return page({ path: p, title: `${title} | Archivisual`, desc: text, body: `<section class="wrap" style="padding-top:calc(150px + env(safe-area-inset-top,0px))"><h1 class="big">${h}</h1><p style="margin-top:20px;font-size:var(--s-l)">${nb(text)}</p><p style="margin-top:28px"><a class="btn" href="/">Zpět na úvod</a> <a class="btn" href="/portfolio">Prohlédnout portfolio</a></p></section>` });
+  return page({ path: p, noindex: true, title: `${title} | Archivisual`, desc: text, body: `<section class="wrap" style="padding-top:calc(150px + env(safe-area-inset-top,0px))"><h1 class="big">${h}</h1><p style="margin-top:20px;font-size:var(--s-l)">${nb(text)}</p><p style="margin-top:28px"><a class="btn" href="/">Zpět na úvod</a> <a class="btn" href="/portfolio">Prohlédnout portfolio</a></p></section>` });
 }
 
 /* ---------- běh ---------- */
