@@ -33,7 +33,7 @@ export const SITE = {
 
 export const CDN = "https://cloud-1de12d.becdn.net/media/";
 
-export const CATS = { ext: "Exteriér", int: "Interiér", air: "Letecké a nadhledy", ind: "Industriál", prod: "Produkty", exp: "Expozice", sch: "Axonometrie a schémata" };
+export const CATS = { ext: "Exteriér", int: "Interiér", air: "Letecké a nadhledy", ind: "Industriál", prod: "Produktové vizualizace", exp: "Expozice", sch: "Axonometrie a schémata" };
 
 // Fotky a projekty z podkladů ve složce Foto (generuje tools/projects.json → src/work.mjs).
 import { PROJECTS, PHOTOS } from "./work.mjs";
@@ -87,6 +87,8 @@ const HIDDEN = new Set(["2026_Arep_Ladvi"]);
   const q = { ext: rest.filter(w => w.c === "ext"), int: rest.filter(w => w.c === "int"), ind: rest.filter(w => w.c === "ind") }; const mix = [];
   while (q.ext.length || q.int.length || q.ind.length) { for (let k = 0; k < 2 && q.ext.length; k++) mix.push(q.ext.shift()); if (q.int.length) mix.push(q.int.shift()); if (q.ind.length && mix.length % 6 === 3) mix.push(q.ind.shift()); if (!q.ext.length && !q.int.length) mix.push(...q.ind.splice(0)); }
   MAIN.splice(0, MAIN.length, ...COVERS, ...mix.map(w => WORK.indexOf(w))); }
+// Portfolio: na konec všechny produktové vizualizace a expozice (Foto/Produkty a Foto/Výstava), projekty rozprostřené
+{ const have = new Set(MAIN); MAIN.push(...spread(ALL.filter(w => (w.c === "prod" || w.c === "exp") && !HIDDEN.has(w.p.id))).map(w => WORK.indexOf(w)).filter(i => i >= 0 && !have.has(i))); }
 export const HERO = ["2026_Oikoi_Barrandov_EXT_08", "2026_Oikoi_Kreslice_EXT_05", "2026_JKH_NaLukach_EXT_02", "2025_Archum_VRT_EXT_03_v03", "2024_Krupa_Smolnice_EXT_05"].map(pick).filter(i => i >= 0);
 
 // Videa (static/video): mp4 zmenšené pro web + plakát webp. p = projekt, ke kterému video patří.

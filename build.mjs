@@ -181,10 +181,7 @@ function contact() {
       <div><dt>Studio</dt><dd>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</dd></div>
       <div><dt>Mapa</dt><dd><a href="${SITE.map}" target="_blank" rel="noopener">Otevřít v Google Mapách</a></dd></div>
     </dl>
-    <form id="form" action="https://formsubmit.co/${SITE.email}" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Poptávka z webu archivisual.cz">
-      <input type="hidden" name="_next" value="${HOST}/dekujeme">
-      <input type="hidden" name="_template" value="table">
+    <form id="form" action="/api/poptavka" method="POST">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <div class="fld"><label for="f-name">Jméno a firma</label><input id="f-name" name="Jméno" autocomplete="name" required></div>
@@ -195,7 +192,7 @@ function contact() {
         <div class="fld"><label for="f-type">Co potřebujete</label><select id="f-type" name="Služba">${SERVICES.map(s => `<option>${s[0]}</option>`).join("")}<option>Developerský servis</option><option>Něco jiného</option></select></div>
       </div>
       <div class="fld"><label for="f-msg">Popis projektu, termín, počet pohledů</label><textarea id="f-msg" name="Zpráva" required></textarea></div>
-      <div class="fld"><label for="f-file">Podklady (výkresy, model) do 10 MB</label><input id="f-file" name="attachment" type="file" multiple></div>
+      <div class="fld"><label for="f-file">Podklady (výkresy, model) do 3 MB, větší pošlete odkazem</label><input id="f-file" name="attachment" type="file" multiple></div>
       <button class="btn" type="submit">Odeslat poptávku</button>
       <p class="note" id="formNote">Poptávka přijde na ${SITE.email}. Ozveme se s cenou a termínem.</p>
       <p class="note">${nb("Údaje z formuláře použijeme jen k vyřízení vaší poptávky.")} <a href="/ochrana-osobnich-udaju">Zásady ochrany osobních údajů</a>.</p>
@@ -408,7 +405,7 @@ ${SITE.ga4 ? `<h2 id="cookies">Cookies a měření návštěvnosti</h2><p>${nb("
 <h2>Jaké údaje a proč</h2><p>${nb("Když nám pošlete poptávku přes formulář, zpracujeme jméno a název firmy, e-mail, telefon (pokud ho vyplníte), text zprávy a přiložené soubory. Údaje použijeme jen k odpovědi na poptávku a k přípravě nabídky. Právním základem je jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR).")}</p>
 <h2>Jak dlouho údaje uchováváme</h2><p>${nb("Po dobu vyřizování poptávky. Pokud nedojde ke spolupráci, poptávku smažeme nejpozději do 2 let. Pokud spolupráce vznikne, uchováváme údaje po dobu, kterou ukládají účetní a daňové předpisy.")}</p>
 <h2>Kdo další k údajům má přístup</h2><ul>
-<li><b>FormSubmit</b> (formsubmit.co) – ${nb("služba, která obsah formuláře doručí na náš e-mail.")}</li>
+<li><b>Resend</b> (resend.com) – ${nb("služba, která obsah formuláře doručí na náš e-mail.")}</li>
 <li><b>Vercel Inc.</b> – ${nb("poskytovatel hostingu, na kterém web běží, a anonymního měření návštěvnosti bez cookies.")}</li>
 <li>${nb("Poskytovatel naší e-mailové schránky, ve které poptávky ukládáme.")}</li></ul>
 <p>${nb("Někteří z těchto poskytovatelů sídlí mimo Evropskou unii (USA). Předání probíhá na základě standardních smluvních doložek nebo rámce pro ochranu osobních údajů mezi EU a USA.")}</p>

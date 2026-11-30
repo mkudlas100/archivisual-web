@@ -71,9 +71,13 @@ if("IntersectionObserver" in window&&!reduce){var io=new IntersectionObserver(fu
   $$(".rv").forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add("wait");io.observe(el)}})}
 
 /* formulář */
-var form=$("#form");if(form)form.addEventListener("submit",function(e){var m=$("#f-mail"),n=$("#formNote");if(!/.+@.+\..+/.test(m.value)){e.preventDefault();n.textContent="Doplňte e-mail, ať vám máme kam poslat nabídku.";m.focus();return}
-  var f=$("#f-file");if(f&&f.files){var sum=0;for(var k=0;k<f.files.length;k++)sum+=f.files[k].size;if(sum>10*1024*1024){e.preventDefault();n.textContent="Soubory mají dohromady přes 10 MB. Pošlete prosím odkaz na úložiště do zprávy.";return}}
-  n.textContent="Odesílám…"});
+var form=$("#form");if(form)form.addEventListener("submit",function(e){var m=$("#f-mail"),n=$("#formNote"),btn=form.querySelector("button[type=submit]");if(!/.+@.+\..+/.test(m.value)){e.preventDefault();n.textContent="Doplňte e-mail, ať vám máme kam poslat nabídku.";m.focus();return}
+  if(!window.fetch||!window.FileReader)return; e.preventDefault();
+  var f=$("#f-file"),files=f&&f.files?[].slice.call(f.files):[],sum=0;files.forEach(function(x){sum+=x.size});if(sum>3*1024*1024){n.textContent="Soubory mají dohromady přes 3 MB. Pošlete prosím odkaz na úložiště (WeTransfer, Google Disk) do zprávy.";return}
+  var g=function(id){var el=$(id);return el?el.value:""};n.textContent="Odesílám…";if(btn)btn.disabled=true;
+  Promise.all(files.map(function(x){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok({name:x.name,content:String(r.result).split(",")[1]||""})};r.onerror=ko;r.readAsDataURL(x)})})).then(function(fs){
+    return fetch("/api/poptavka",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:g("#f-name"),email:m.value,phone:g("#f-tel"),service:g("#f-type"),message:g("#f-msg"),_honey:(form.querySelector("[name=_honey]")||{}).value||"",files:fs})})
+  }).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(d){if(d&&d.ok){try{window.gtag&&gtag("event","generate_lead")}catch(x){}location.href="/dekujeme"}else{n.textContent=(d&&d.error)||"Odeslání se nepovedlo. Napište nám prosím na kontakt@archivisual.cz.";if(btn)btn.disabled=false}}).catch(function(){n.textContent="Odeslání se nepovedlo. Napište nám prosím na kontakt@archivisual.cz.";if(btn)btn.disabled=false})});
 })();
 /* odkaz na konkrétní službu (#svc-…) rozbalí její řádek a dojede k němu */
 (function(){function go(){var h=location.hash;if(h.indexOf("#svc-")!==0)return;var el=document.getElementById(h.slice(1));if(!el||el.tagName!=="DETAILS")return;el.open=true;var m=document.getElementById("menu");if(m&&m.classList.contains("open")){m.classList.remove("open");document.body.style.overflow=""}setTimeout(function(){var y=el.getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:y,behavior:"smooth"})},350)}window.addEventListener("hashchange",go);if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();
