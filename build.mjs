@@ -223,9 +223,9 @@ function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfo
   ${more ? `<div class="more"><button class="btn" type="button">Zobrazit další vizualizace (${items.length - more})</button></div>` : ""}
 </div>`;
 }
-const projCard = (p, n = 0) => { const [w] = p.items.find(([x]) => x.home) || p.items[0]; return `<a class="pcard rv" href="${pUrl(p)}"><div class="ph">${pic(wBase(w), p.t + " – vizualizace", { sizes: "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" })}</div><div class="pc-t"><h3>${esc(p.t)}</h3><span>${esc([p.k, p.y].filter(Boolean).join(", "))}</span></div><p>${nb(esc(p.desc.split(". ")[0].replace(/\.$/, "")))}.</p><span class="pc-n">${p.items.length} vizualizací</span></a>`; };
+const projCard = (p, n = 0) => { const [w] = p.items.find(([x]) => x.home) || p.items[0]; return `<article class="pcard rv"><div class="ph">${pic(wBase(w), p.t + " – vizualizace", { sizes: "(max-width:700px) 100vw, (max-width:1100px) 50vw, 33vw" })}</div><div class="pc-t"><h3><a href="${pUrl(p)}">${esc(p.t)}</a></h3><span>${esc([p.k, p.y].filter(Boolean).join(", "))}</span></div><p>${nb(esc(p.desc.split(". ")[0].replace(/\.$/, "")))}.</p><span class="pc-n">${p.items.length} vizualizací</span></article>`; };
 const videoFig = v => `<figure class="vid"><video controls preload="none" playsinline poster="/video/${v.id}.webp" src="/video/${v.id}.mp4" aria-label="${esc(v.t)}"></video><figcaption><span class="ft">${esc(v.t)}</span><span>${esc(v.m)}</span></figcaption></figure>`;
-const postCard = p => `<a class="post" href="/${p.slug}"><div class="ph">${pic(blogBase(p), p.title, { sizes: "(max-width:700px) 100vw, 33vw" })}</div><span class="tg">${p.tags.join(" · ")}</span><h3>${nb(esc(p.title))}</h3><p>${nb(esc(p.desc))}</p></a>`;
+const postCard = p => `<article class="post"><div class="ph">${pic(blogBase(p), p.title, { sizes: "(max-width:700px) 100vw, 33vw" })}</div><span class="tg">${p.tags.join(" · ")}</span><h3><a href="/${p.slug}">${nb(esc(p.title))}</a></h3><p>${nb(esc(p.desc))}</p></article>`;
 
 /* ---------- stránky ---------- */
 async function home() {
@@ -233,7 +233,7 @@ async function home() {
   const k = STUDIES[0], v = STUDIES[1];
   const body = `
 <section class="hero wrap">
-  <h1><span>Architektonické</span><span>3D vizualizace</span><span class="muted">a animace</span></h1>
+  <h1><span>Architektonické</span> <span>3D vizualizace</span> <span class="muted">a animace</span></h1>
   <div class="hero-row">
     <p>${nb("Architektonické 3D vizualizace a animace ukážou, jak bude stavba vypadat, dřív než se postaví. Tvoříme je pro developery, architekty a designéry z ateliéru v pražském Karlíně.")}</p>
     <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout portfolio</a></div>

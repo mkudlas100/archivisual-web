@@ -457,3 +457,9 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .tst figcaption span a{color:inherit}
 .credit{margin-top:20px;font-size:var(--s-s);color:var(--mute)}
 .credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* celá karta klikací přes odkaz v nadpisu (krátký text odkazu) */
+.post,.pcard{position:relative}
+.post h3 a,.pcard h3 a{color:inherit;text-decoration:none}
+.post h3 a::after,.pcard h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.post h3 a:focus-visible,.pcard h3 a:focus-visible{outline:none}
+.post:focus-within,.pcard:focus-within{outline:2px solid #C98A2E;outline-offset:4px}
