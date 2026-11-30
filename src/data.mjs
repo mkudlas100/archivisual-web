@@ -100,9 +100,11 @@ export const SERVICES = [
 ];
 
 export const CLIENTS = [
-  ["Czechbuilding", "https://www.czechbuildings.cz/"], ["Oikoi", "https://www.oikoi.eu/"], ["KRR Architektura", ""], ["VGP", "https://www.vgpparks.eu/"],
+  ["Czechbuilding", "https://www.czechbuildings.cz/"], ["Oikoi", "https://www.oikoi.eu/"], ["KRR Architektura", "https://www.krr.cz/"], ["VGP", "https://www.vgpparks.eu/"],
   ["Prosun", "https://www.prosun.cz/"], ["Centrum výzkumu Řež", "https://www.cvrez.cz/"], ["ÚJV Řež", "https://www.ujv.cz/"],
   ["Anfilov", "http://anfilov.cz/"], ["Studio Rema 93", "https://www.studiorema93.cz/"], ["Bogle Architects", "https://www.boglearchitects.com/"],
+  ["Archum architekti", "https://www.archum.cz/"], ["OK Pyrus", "https://www.okpyrus.cz/"], ["JKH Architects", "https://jkhatelier.com/"], ["AREP", "https://www.arep.fr/"],
+  ["Living Solutions", ""],
 ];
 
 export const TESTIMONIALS = [
