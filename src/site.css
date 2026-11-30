@@ -455,3 +455,5 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .g-rating a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C98A2E}
 .g-rating span:first-child{color:#8A5A14}
 .tst figcaption span a{color:inherit}
+.credit{margin-top:20px;font-size:var(--s-s);color:var(--mute)}
+.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
