@@ -145,7 +145,7 @@ export const PROJECT_LINKS = {
   },
   "cimice-drahan": {
     note: "Vizualizace k urbanistické studii proměny Čimic v Praze 8. Studii představila veřejnosti výstava v obchodním centru Draháň (září 2026).",
-    links: [["Výstava urbanistické studie představuje proměnu Čimic", "https://prahatv.eu/zprava/vystava-urbanisticke-studie-predstavuje-promenu-cimic/", "Praha TV"]],
+    links: [["Výstava urbanistické studie představuje proměnu Čimic", "https://prahatv.eu/zprava/vystava-urbanisticke-studie-predstavuje-promenu-cimic/", "Praha TV"], ["Urbanistická studie Čimice – Drahaň", "https://praha.camp/en/prague-tomorrow/project/urbanisticka-studie-cimice-drahan", "CAMP – Praha zítra"]],
   },
   "zvonkova": {
     note: "Vizualizace používá developer k prodeji bytů v projektu Srdcovka Zvonková na Šumavě.",
