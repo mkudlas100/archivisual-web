@@ -99,7 +99,7 @@ const crumbsLd = items => ({ "@type": "BreadcrumbList", itemListElement: items.m
 /* ---------- šablona ---------- */
 const SVC_IDS = ["svc-exterier", "svc-interier", "svc-video", "svc-letecke", "svc-prohlidky", "svc-staging", "svc-produkty", "svc-souteze"];
 const SVC_MENU = [["svc-exterier", "Exteriéry"], ["svc-interier", "Interiéry"], ["svc-video", "Video a animace"], ["svc-prohlidky", "Virtuální prohlídky"], ["svc-produkty", "Produktové vizualizace"]];
-const NAV = [["/portfolio", "Práce"], ["/projekty", "Projekty"], ["/#sluzby", "Služby"], ["/o-nas", "O nás"], ["/blog-archivisual", "Blog"]];
+const NAV = [["/portfolio", "Portfolio"], ["/#sluzby", "Služby"], ["/o-nas", "O nás"], ["/blog-archivisual", "Blog"]];
 const CTA = "Poptat vizualizaci";
 async function page({ path: p, title, desc, body, schema = "", image = "/img/og.jpg", home = false, cur = "", dark = false }) {
   const canonical = SITE.url + (p === "/" ? "/" : p);
@@ -134,10 +134,9 @@ ${home ? '<div class="pre" id="pre" aria-hidden="true"><span>Vizualizace od roku
   <div class="mtop">${logoSvg()}<button class="btn-menu" id="menuClose">Zavřít</button></div>
   <nav>
     <a href="/">Úvod</a>
-    <a href="/portfolio">Práce <small>${MAIN.length}</small></a>
+    <a href="/portfolio">Portfolio <small>${MAIN.length}</small></a>
     <a href="/#sluzby">Služby</a>
     <div class="msub">${SVC_MENU.map(([id, t]) => `<a href="/#${id}">${t}</a>`).join("")}</div>
-    <a href="/projekty">Projekty <small>${PROJECT_PAGES.length}</small></a>
     <a href="/blog-archivisual">Blog <small>${POSTS.length}</small></a>
     <a href="/kontakt">Kontakt</a>
   </nav>
@@ -150,7 +149,7 @@ ${contact()}
 <footer class="site wrap">
   <div class="f-brand"><a href="/" class="logo" aria-label="Archivisual – úvod">${logoSvg()}</a><p>3D vizualizace od roku ${SITE.since}</p></div>
   <div class="f-legal">${SITE.company ? `<p>${esc(SITE.company.name)}<br>IČO ${esc(SITE.company.ico)}<br>${esc(SITE.company.seat)}${SITE.company.register ? "<br>" + esc(SITE.company.register) : ""}</p>` : ""}<p>Ateliér: ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}<br>${SITE.email}</p></div>
-  <nav aria-label="Patička"><a href="/portfolio">Práce</a><a href="/projekty">Projekty</a><a href="/o-nas">O nás</a><a href="/blog-archivisual">Blog</a><a href="/kontakt">Kontakt</a><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>${SITE.social.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</nav>
+  <nav aria-label="Patička"><a href="/portfolio">Portfolio</a><a href="/o-nas">O nás</a><a href="/blog-archivisual">Blog</a><a href="/kontakt">Kontakt</a><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a>${SITE.social.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</nav>
   <p class="f-copy">© ${new Date().getFullYear()} Archivisual</p>
 </footer>
 <div class="peek" id="peek" aria-hidden="true"></div>
@@ -203,7 +202,7 @@ const card = (w, i, extra, count) => `<figure class="card" tabindex="0" data-c="
   <figcaption><b>${esc(w.t)}</b><span>${esc(meta(w) || CATS[w.c])}${count && w.p.slug ? ` · ${WORK.filter(x => x.p === w.p).length} vizualizací` : ""}</span></figcaption>
 </figure>`;
 const row = (w, i, extra) => `<div class="row" role="button" tabindex="0" data-c="${w.c}"${extra ? ' data-extra="1"' : ""}${w.p.slug ? ` data-p="${pUrl(w.p)}"` : ""} data-full="${full(w)}" data-thumb="${thumb(w)}" data-t="${esc(w.t)}" data-m="${esc([meta(w), CATS[w.c]].filter(Boolean).join(" — "))}"><span class="n">AV/${String(i + 1).padStart(3, "0")}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.k || "—")}</span><span class="muted">${CATS[w.c]}</span><span class="y">${w.y || ""}</span></div>`;
-function gallery(items, { more = 0, list = true, heading = "h2", title = "Práce", count = false } = {}) {
+function gallery(items, { more = 0, list = true, heading = "h2", title = "Portfolio", count = false } = {}) {
   const counts = Object.keys(CATS).map(k => [k, items.filter(([w]) => w.c === k).length]).filter(([, n]) => n);
   return `<div data-gallery>
   <div class="work-head"><${heading}>${title}</${heading}>
@@ -230,7 +229,7 @@ async function home() {
   <h1><span>Architektonické</span><span>3D vizualizace</span><span class="muted">a animace</span></h1>
   <div class="hero-row">
     <p>${nb("Ukážeme, jak bude stavba vypadat, dřív než se postaví. Vizualizace pro developery, architekty a designéry z ateliéru v pražském Karlíně.")}</p>
-    <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout práci</a></div>
+    <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout portfolio</a></div>
   </div>
   <p class="facts"><span><b>Od roku ${SITE.since}</b> tvoříme vizualizace</span><span><b>Exteriéry, interiéry</b>, animace a letecké záběry</span><span><b>Praha 8</b> – Karlín</span></p>
   <div class="stage" id="stage" aria-label="Ukázky vizualizací">${HERO.map((i, n) => pic(wBase(WORK[i]), WORK[i].t + (meta(WORK[i]) ? ", " + meta(WORK[i]) : ""), { lazy: !!n, cls: n ? "" : "on", extra: ` data-cap="${esc(WORK[i].t + (meta(WORK[i]) ? " — " + meta(WORK[i]) : ""))}"` })).join("")}</div>
@@ -275,8 +274,8 @@ async function home() {
 async function portfolio() {
   const items = MAIN.map(i => [WORK[i], i]);
   const body = `<section class="wrap" style="padding-top:calc(130px + env(safe-area-inset-top,0px))">
-  <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><span>Práce</span></nav>
-  ${gallery(items, { heading: "h1", title: "Práce" })}
+  <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span>/</span><span>Portfolio</span></nav>
+  ${gallery(items, { heading: "h1", title: "Portfolio" })}
   <p class="muted" style="margin-top:24px">${nb("Exteriérové a interiérové 3D vizualizace a průmyslové areály z let " + Math.min(...WORK.map(w => w.y).filter(Boolean)) + "–" + Math.max(...WORK.map(w => w.y).filter(Boolean)) + ". Letecké záběry a produktové vizualizace najdete u")} <a href="/#sluzby">služeb</a>, ${nb("celé sady obrázků na stránkách")} <a href="/projekty">projektů</a>.</p>
 </section>`;
   return page({ path: "/portfolio", cur: "/portfolio", title: "Galerie 3D vizualizací | Archivisual", desc: `Galerie ${MAIN.length} architektonických 3D vizualizací: exteriéry, interiéry a průmyslové areály. Studio Archivisual, Praha.`, body, schema: ld(crumbsLd([["Úvod", "/"], ["Práce", "/portfolio"]])) });
@@ -338,7 +337,7 @@ async function projectsIndex() {
   <div class="work-head"><h1>Projekty</h1><p class="muted" style="max-width:44ch">${nb("Vybrané zakázky s celou sadou vizualizací a popisem atmosféry, kterou jsme chtěli zachytit.")}</p></div>
   <div class="pcards">${PROJECT_PAGES.map(p => projCard(p)).join("")}</div>
 </section>`;
-  return page({ path: "/projekty", cur: "/projekty", title: "Projekty – 3D vizualizace | Archivisual", desc: `${PROJECT_PAGES.length} projektů architektonických 3D vizualizací: bytové domy, rodinné domy, interiéry, průmyslové areály a produkty. Studio Archivisual, Praha.`, body, schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"]])) });
+  return page({ path: "/projekty", cur: "/portfolio", title: "Projekty – 3D vizualizace | Archivisual", desc: `${PROJECT_PAGES.length} projektů architektonických 3D vizualizací: bytové domy, rodinné domy, interiéry, průmyslové areály a produkty. Studio Archivisual, Praha.`, body, schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"]])) });
 }
 
 async function project(p, idx) {
@@ -354,7 +353,7 @@ async function project(p, idx) {
 ${VIDEOS.filter(v => v.p === p.id).length ? `<section class="wrap" style="padding-top:0"><div class="vids">${VIDEOS.filter(v => v.p === p.id).map(videoFig).join("")}</div></section>` : ""}
 <section class="wrap" style="padding-top:0"><div class="sgal pgal">${rest.length > 1 ? `<div class="scol">${rest.map(it => fig(it)).join("")}</div>` : rest.map(it => fig(it, true)).join("")}</div></section>
 <section class="wrap related" style="padding-block:clamp(56px,8vw,100px)"><div class="work-head"><h2 style="font-size:var(--s-xl)">Další projekty</h2><a class="btn" href="/projekty">Všechny projekty</a></div><div class="pcards">${others.map(o => projCard(o)).join("")}</div></section>`;
-  return page({ path: url, cur: "/projekty", title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
+  return page({ path: url, cur: "/portfolio", title: `${p.t}${p.k ? " – " + p.k : ""} | 3D vizualizace Archivisual`, desc: `${p.t}${p.k ? " (" + p.k + (p.y ? ", " + p.y : "") + ")" : p.y ? " (" + p.y + ")" : ""}: ${p.items.length} vizualizací. ${p.desc}`.slice(0, 300), body, image: "/" + wBase(cw) + ".jpg",
     schema: ld(crumbsLd([["Úvod", "/"], ["Projekty", "/projekty"], [p.t, url]]), { "@type": "CreativeWork", name: p.t, description: p.desc, ...(p.y ? { dateCreated: String(p.y) } : {}), creator: { "@id": SITE.url + "/#studio" }, ...(p.k ? { sourceOrganization: { "@type": "Organization", name: p.k } } : {}), image: p.items.map(([w]) => SITE.url + "/" + wBase(w) + ".jpg") }) });
 }
 
@@ -408,7 +407,7 @@ async function privacy() {
 }
 
 async function simple(p, title, h, text) {
-  return page({ path: p, title: `${title} | Archivisual`, desc: text, body: `<section class="wrap" style="padding-top:calc(150px + env(safe-area-inset-top,0px))"><h1 class="big">${h}</h1><p style="margin-top:20px;font-size:var(--s-l)">${nb(text)}</p><p style="margin-top:28px"><a class="btn" href="/">Zpět na úvod</a> <a class="btn" href="/portfolio">Prohlédnout práci</a></p></section>` });
+  return page({ path: p, title: `${title} | Archivisual`, desc: text, body: `<section class="wrap" style="padding-top:calc(150px + env(safe-area-inset-top,0px))"><h1 class="big">${h}</h1><p style="margin-top:20px;font-size:var(--s-l)">${nb(text)}</p><p style="margin-top:28px"><a class="btn" href="/">Zpět na úvod</a> <a class="btn" href="/portfolio">Prohlédnout portfolio</a></p></section>` });
 }
 
 /* ---------- běh ---------- */
