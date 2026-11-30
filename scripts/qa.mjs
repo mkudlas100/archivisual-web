@@ -71,7 +71,7 @@ for (const f of html) {
     const h = m[1];
     if (/^(mailto:|tel:|#|data:|javascript:)/.test(h)) continue;
     if (/^https?:\/\//.test(h)) { if (!h.startsWith(SITE)) ext.add(h); continue; }
-    if (!h.startsWith("/")) continue;
+    if (!h.startsWith("/") || h.startsWith("/_vercel/")) continue;
     const r = resolves(h);
     if (r === false) err(u, "nefunkční odkaz " + h);
     else if (r === "redirect" && !/^\/(cenik)/.test(h)) warn(u, "odkaz vede přes přesměrování " + h);

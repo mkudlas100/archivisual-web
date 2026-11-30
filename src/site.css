@@ -157,7 +157,7 @@ html{overflow-x:clip}
 .quote cite{display:block;margin-top:12px;font-style:normal;font-size:var(--s-s);color:var(--mute)}
 .clients{display:flex;flex-wrap:wrap;gap:10px 36px;font-size:var(--s-l);font-weight:300;font-variation-settings:"wdth" 115;color:var(--mute)}
 .clients a{text-decoration:none}.clients a:hover{color:var(--ink)}
-.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;margin-top:clamp(48px,7vw,88px)}
+.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px;margin-top:clamp(48px,7vw,88px)}
 .tst figure{margin:0}
 .tst blockquote{margin:0;font-size:var(--s-l);font-weight:300;line-height:1.32}
 .tst figcaption{margin-top:16px;font-size:var(--s-s)}
@@ -451,3 +451,7 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .cc div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .cc .btn{color:#F5F5F2;border-color:rgba(245,245,242,.4)}
 .cc .btn.solid{background:#F5F5F2;color:#17191B;border-color:#F5F5F2}
+.g-rating{margin-top:36px;font-size:var(--s-s)}
+.g-rating a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C98A2E}
+.g-rating span:first-child{color:#8A5A14}
+.tst figcaption span a{color:inherit}

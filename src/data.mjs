@@ -4,13 +4,15 @@ export const SITE = {
   url: "https://www.archivisual.cz",
   since: 2006,
   email: "kontakt@archivisual.cz",
-  ga4: null, // měřicí ID Google Analytics 4, např. "G-XXXXXXX"; s ním se zapne cookie lišta (Consent Mode v2)
+  ga4: "G-96X36HHLJC", // měřicí ID Google Analytics 4, např. "G-XXXXXXX"; s ním se zapne cookie lišta (Consent Mode v2)
   phones: [
     { tel: "+420724589403", label: "+420 724 589 403", who: "Matěj Kudlička" },
     { tel: "+420608776171", label: "+420 608 776 171", who: "Michele Corradini" },
   ],
   address: { street: "Šaldova 544/6", zip: "186 00", city: "Praha 8 – Karlín", country: "CZ", lat: 50.0923679, lng: 14.4561536 },
-  map: "https://www.google.com/maps/place/%C5%A0aldova+544%2F6,+186+00+Karl%C3%ADn",
+  map: "https://www.google.com/maps?cid=5134887886334268793",
+  // Firemní profil Google „Archivisual“ (architektonická firma), stav 30. 11. 2026: 5,0 z 3 recenzí
+  google: { url: "https://www.google.com/maps?cid=5134887886334268793", rating: "5,0", count: 3 },
   social: [
     ["Instagram", "https://www.instagram.com/archivisual_archviz/"],
     ["Behance", "https://www.behance.net/archivisual_cz"],
@@ -115,6 +117,9 @@ export const CLIENTS = [
 export const TESTIMONIALS = [
   ["Archivisual je naším dlouholetým partnerem na tvorbu 3D vizualizací pro větší architektonické projekty i menší soutěže. Naše spolupráce je vždy profesionální a výsledky perfektně odpovídají našim představám.", "Ing. arch. Marek Veleba", "Oikoi Architekti, CEO"],
   ["Studio Archivisual pro nás realizuje interiérové vizualizace našich bytových projektů od konceptu po prezentace. Vizualizace velmi pomáhají klientovi si představit prostor a uvědomit si jeho potenciál.", "Lenka Hanžlová", "Jednatelka, Czechbuilding"],
+  // recenze z firemního profilu Google (doslovně, 30. 11. 2026)
+  ["Služby studia Archivisual jsem opakovaně použil pro své klienty. Jejich práce je totiž výjimečná díky vysoké kvalitě zpracování, smyslu pro detail a estetiku. Moji klienti byli vždy nadšeni a mně to tak pomáhá dodávat dechberoucí prezentace. Díky!", "Simon Anfilov", "Recenze na Googlu ★★★★★", "google"],
+  ["Studio Archivisual pro nás realizovalo zakázku na 3D vizualizace produktového portfolia naší společnosti, a to k naší plné spokojenosti. Vizualizace byly dodány v domluveném termínu a dle našeho očekávání. Ve spolupráci budeme rádi pokračovat.", "PROSUN ES s.r.o.", "Recenze na Googlu ★★★★★", "google"],
 ];
 
 // Ceník podle kalkulace na archivisual.cz/kalkulace (stav 6. 11. 2026), ceny bez DPH.

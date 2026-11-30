@@ -90,7 +90,7 @@ const ORG = {
   foundingDate: String(SITE.since), email: SITE.email, telephone: SITE.phones.map(p => p.tel),
   address: { "@type": "PostalAddress", streetAddress: SITE.address.street, postalCode: SITE.address.zip.replace(" ", ""), addressLocality: "Praha 8", addressCountry: "CZ" },
   geo: { "@type": "GeoCoordinates", latitude: SITE.address.lat, longitude: SITE.address.lng },
-  areaServed: [{ "@type": "Country", name: "Česko" }], sameAs: SITE.social.map(s => s[1]),
+  areaServed: [{ "@type": "Country", name: "Česko" }], sameAs: [SITE.google.url, ...SITE.social.map(s => s[1])],
   employee: SITE.team.map(t => ({ "@type": "Person", name: t.name, jobTitle: t.role, email: t.email })),
 };
 const ld = (...nodes) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [ORG, ...nodes] })}</script>`;
@@ -269,7 +269,8 @@ async function home() {
 <section class="wrap" style="padding-top:0">
   <p class="sec-h">Spolupracujeme</p>
   <div class="clients">${CLIENTS.map(([n, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${n}</a>` : `<span>${n}</span>`).join("")}</div>
-  <div class="tst">${TESTIMONIALS.map(([q, n, r]) => `<figure><blockquote>„${nb(q)}“</blockquote><figcaption>${n}<span>${r}</span></figcaption></figure>`).join("")}</div>
+  <div class="tst">${TESTIMONIALS.map(([q, n, r, src]) => `<figure><blockquote>„${nb(q)}“</blockquote><figcaption>${n}<span>${src === "google" ? `<a href="${SITE.google.url}" target="_blank" rel="noopener">${r}</a>` : r}</span></figcaption></figure>`).join("")}</div>
+  <p class="g-rating"><a href="${SITE.google.url}" target="_blank" rel="noopener"><span aria-hidden="true">★</span> ${SITE.google.rating} z 5 na Googlu · ${SITE.google.count} recenze · Přečíst a napsat recenzi <span aria-hidden="true">↗</span></a></p>
 </section>
 <section class="wrap related" style="padding-block:clamp(64px,8vw,110px)">
   <div class="work-head"><h2 style="font-size:var(--s-xl)">Z blogu</h2><a class="btn" href="/blog-archivisual">Všechny články</a></div>
