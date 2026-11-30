@@ -69,7 +69,7 @@ export const PROJECTS = [
 "k": "",
 "y": 2020,
 "slug": "lihovarska",
-"desc": "Cihlová fasáda s ocelovým mostkem mezi domy připomíná industriální minulost místa. Venku měkké odpolední světlo, uvnitř světlé byty a recepce s graffiti."
+"desc": "Cihlová fasáda připomíná industriální minulost místa. Obě budovy spojuje lokomotiva, kterou navrhl sochař David Černý. Venku měkké odpolední světlo, uvnitř světlé byty a recepce s graffiti."
 },
 {
 "id": "2020_BogleArchitects_ExchangeHouse",

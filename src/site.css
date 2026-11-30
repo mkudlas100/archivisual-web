@@ -431,3 +431,8 @@ body.over-dark header.top:not(.solid) .dd-p a{color:var(--ink)}
 .menu .msub a{font-size:inherit!important;color:var(--mute)}
 .study-cover .in .kick{white-space:nowrap;max-width:none}
 .more-projects{display:flex;justify-content:center;margin-top:clamp(36px,4vw,56px)}
+.plinks{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.plinks p{color:var(--mute);max-width:56ch}
+.plinks ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.plinks a{font-weight:400;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold,#C98A2E)}
+.plinks small{display:block;color:var(--mute);font-size:var(--s-s)}

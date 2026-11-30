@@ -132,3 +132,15 @@ export const PRICES = [
   ["Ostatní", "Extra vysoké rozlišení (10 000+ px)", null, "příplatek individuálně"],
 ];
 export const kc = n => n == null ? "individuálně" : n.toLocaleString("cs-CZ").replace(/\s/g, "\u00A0") + "\u00A0Kč";
+
+// Odkazy u projektu (podle slug). Weby jsou cizí, jen odkazujeme na realizovaný projekt.
+export const PROJECT_LINKS = {
+  "ragbyovy-areal": {
+    note: "Projekt se právě realizuje. Zastupitelstvo Prahy schválilo nový stadion RC Tatra Smíchov v říjnu 2025 a v červenci 2026 rada města vybrala zhotovitele rekonstrukce areálu.",
+    links: [["Schváleno: Tatra bude mít nový stadion", "https://www.rugbyunion.cz/novinky/schvaleno-tatra-bude-mit-novy-stadion", "Česká rugbyová unie"], ["Praha zrekonstruuje areál RC Tatra Smíchov", "https://www.archiweb.cz/n/domaci/praha-zrekonstruuje-areal-rc-tatra-smichov-prace-budou-stat-252-7-milionu-kc", "ArchiWeb"]],
+  },
+  "zvonkova": {
+    note: "Vizualizace používá developer k prodeji bytů v projektu Srdcovka Zvonková na Šumavě.",
+    links: [["Srdcovka Zvonková", "https://www.srdcovkazvonkova.cz/", "web projektu"]],
+  },
+};
