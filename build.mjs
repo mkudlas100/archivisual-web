@@ -65,7 +65,8 @@ const sBase = f => `img/studie/${f.replace(/\.jpg$/, "")}`;
 const workPick = pre => { const w = WORK.find(x => x.f.startsWith(pre)); if (!w) throw new Error("Chybí vizualizace " + pre); return w; };
 const blogBase = p => p.img.startsWith("work:") ? wBase(workPick(p.img.slice(5))) : p.img.startsWith("/img/studie/") ? sBase(p.img.split("/").pop()) : `img/blog/${p.slug}`;
 // v textu článku: {{FOTO:soubor|popisek}} nebo {{FOTO:soubor1|popisek1;;soubor2|popisek2}} = obrázky z galerie
-const artFigs = html => html.replace(/\{\{FOTO:([^}]+)\}\}/g, (_, spec) => { const it = spec.split(";;").map(x => x.split("|")); return `<div class="art-figs n${it.length}">${it.map(([f, c]) => { const w = workPick(f.trim()); return `<figure>${pic(wBase(w), (c || w.t).trim(), { sizes: it.length > 1 ? "(max-width:700px) 100vw, 40vw" : "(max-width:900px) 100vw, 860px" })}<figcaption>${esc((c || w.t).trim())}</figcaption></figure>`; }).join("")}</div>`; });
+// {{VIDEO:id}} = video z VIDEOS (static/video/<id>.mp4)
+const artFigs = html => html.replace(/\{\{VIDEO:([^}]+)\}\}/g, (_, id) => { const v = VIDEOS.find(x => x.id === id.trim()); if (!v) throw new Error("Neznámé video v článku: " + id); return `<div class="vids art-vid">${videoFig(v)}</div>`; }).replace(/\{\{FOTO:([^}]+)\}\}/g, (_, spec) => { const it = spec.split(";;").map(x => x.split("|")); return `<div class="art-figs n${it.length}">${it.map(([f, c]) => { const w = workPick(f.trim()); return `<figure>${pic(wBase(w), (c || w.t).trim(), { sizes: it.length > 1 ? "(max-width:700px) 100vw, 40vw" : "(max-width:900px) 100vw, 860px" })}<figcaption>${esc((c || w.t).trim())}</figcaption></figure>`; }).join("")}</div>`; });
 const blogImg = p => `/${blogBase(p)}.jpg`;
 // <picture> s WebP ve více velikostech; base = cesta bez přípony
 const pic = (base, alt, { sizes = "100vw", lazy = true, cls = "", extra = "" } = {}) =>
@@ -234,7 +235,7 @@ async function home() {
 <section class="hero wrap">
   <h1><span>Architektonické</span> <span>3D vizualizace</span> <span class="muted">a animace</span></h1>
   <div class="hero-row">
-    <p>${nb("Architektonické 3D vizualizace a animace ukážou, jak bude stavba vypadat, dřív než se postaví. Tvoříme je pro developery, architekty a designéry z ateliéru v pražském Karlíně.")}</p>
+    <p>${nb(`Jsme studio 3D vizualizací v Praze (Karlín) a vizualizace tvoříme od roku ${SITE.since}. Architektonické 3D vizualizace a animace ukážou, jak bude stavba vypadat, dřív než se postaví. Pracujeme pro developery, architekty a designéry.`)}</p>
     <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout portfolio</a></div>
   </div>
   <p class="facts"><span><b>Od roku ${SITE.since}</b> tvoříme vizualizace</span><span><b>Exteriéry, interiéry</b>, animace a letecké záběry</span><span><b>Praha 8</b> – Karlín</span></p>

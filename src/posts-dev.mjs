@@ -1,6 +1,105 @@
 // Články pro malé developery (30. 11. 2026). Fakta o trhu jen se zdrojem, rady z praxe studia jsou označené jako naše zkušenost.
 export const DEV_POSTS = [
 {
+slug: "vizualizace-do-architektonicke-souteze",
+date: "2026-12-01",
+title: "Vizualizace do architektonické soutěže: kolik pohledů, jaká nálada a jak to stihnout",
+seo: "Vizualizace do architektonické soutěže: průvodce",
+desc: "Jak připravit vizualizace do architektonické soutěže: kolik pohledů, jakou zvolit náladu, jak zachovat anonymitu a stihnout termín. Z praxe studia Archivisual (VRT, Čimice).",
+img: "work:2025_Archum_VRT_EXT_02_v02",
+tags: ["Soutěže", "Architekti"],
+faq: [
+  ["Kolik vizualizací do soutěže připravit?", "Počet a formát určují soutěžní podmínky. Z naší zkušenosti obvykle stačí jeden hlavní obraz, který porota zapamatuje, dva až tři pohledy z míst, kudy lidé chodí, a nadhled nebo zákres, který vysvětlí vztah k okolí."],
+  ["Mohou být na vizualizaci podpisy nebo logo studia?", "U anonymních soutěží ne. Vizualizace nesmí obsahovat nic, co by prozradilo autora: logo, podpis, typický vodoznak ani název souboru. Řiďte se soutěžními podmínkami."],
+  ["Jak brzy vizualizace objednat?", "Jakmile je návrh v hlavních hmotách ustálený. Kamery a náladu se vyplatí domluvit dřív, než jsou dořešené detaily, aby na finální výpočet a postprodukci zbyl čas před odevzdáním."],
+],
+body: `
+<p class="lead">Vizualizace do architektonické soutěže má porotě během pár vteřin ukázat hlavní myšlenku návrhu. Z naší zkušenosti stačí jeden silný hlavní obraz, dva až tři pohledy z výšky očí a nadhled, který vysvětlí vztah k okolí. Rozhoduje srozumitelnost a nálada, ne počet obrázků.</p>
+<h2>Co porota z obrázku potřebuje vyčíst</h2>
+<ul>
+<li><b>Hlavní myšlenku návrhu.</b> Co je na řešení jiné a proč dává smysl právě na tomto místě.</li>
+<li><b>Měřítko a vztah k okolí.</b> Jak stavba navazuje na ulici, krajinu a sousední domy.</li>
+<li><b>Život v místě.</b> Kudy lidé chodí, kde se zastaví, jak prostor funguje v různou denní dobu.</li>
+</ul>
+{{FOTO:2025_Archum_VRT_EXT_04_v01|Terminál Kořenice – Bečváry na trati VRT: vstup a park za slunečného dne;;2025_Archum_VRT_EXT_03_v03|Stejný terminál v dešti, s odlesky na mokré dlažbě}}
+<h2>Kolik pohledů a jakých</h2>
+<p>Počet a formát vždy určují soutěžní podmínky. V rámci nich se nám osvědčila tato sada:</p>
+<ol>
+<li><b>Hlavní obraz.</b> Jeden záběr, který si porota zapamatuje. Často je to pohled, ze kterého návrh nejlépe vysvětluje sám sebe.</li>
+<li><b>Pohledy z výšky očí.</b> Dva až tři obrázky z míst, kudy lidé opravdu půjdou: z nástupiště, z náměstí, z ulice.</li>
+<li><b>Nadhled nebo zákres.</b> Ukáže celek a napojení na okolí. Podrobněji v článku <a href="/fotozakres-stavby">fotozákres stavby</a>.</li>
+<li><b>Interiér nebo detail.</b> Jen pokud nese podstatnou část myšlenky návrhu.</li>
+</ol>
+<h2>Nálada: počasí, denní doba, roční období</h2>
+<p>U soutěžního návrhu terminálu Kořenice – Bečváry na trati VRT Střední Čechy jsme stejné místo ukázali za slunečného odpoledne, v mlze, v dešti i pod sněhem. Návrh týmu AREP – ARCHUM – AREP Architectes získal v otevřené soutěži Správy železnic 2. cenu (<a href="https://www.cka.cz/souteze/databaze/rs-1-vrt-poricany-svetla-nad-sazavou-architektonicka-soutez-terminalu-korenice-becvary-vrt" target="_blank" rel="noopener">Česká komora architektů</a>). Více nálad pomáhá ukázat, že stavba obstojí po celý rok, nejen v ideálním světle. Celý projekt najdete na stránce <a href="/projekty/vrt">VRT</a>.</p>
+{{FOTO:2025_Archum_VRT_EXT_02_v01|VRT: nástupiště se zelenou střechou za slunečného odpoledne;;2025_Archum_VRT_EXT_02_v03|Stejný pohled pod sněhem}}
+<h2>Anonymita</h2>
+<p>U anonymních soutěží nesmí vizualizace prozradit autora. Hlídáme, aby v obrázku ani v souborech nebylo logo, podpis, vodoznak nebo charakteristický název. Pravidla vždy určují soutěžní podmínky, proto si je pošlete spolu s podklady.</p>
+<h2>Jak stihnout termín</h2>
+<p>Z naší zkušenosti se v soutěži nejvíc času ztratí čekáním na „hotový“ návrh. Lépe funguje postup po vrstvách:</p>
+<ol>
+<li><b>Kamery a nálada co nejdřív.</b> Na hrubém modelu domluvíme záběry a atmosféru.</li>
+<li><b>Model se upřesňuje průběžně.</b> Detaily doplňujeme jen tam, kde jsou v záběru vidět.</li>
+<li><b>Rezerva na výpočet a postprodukci.</b> Finální obrázky potřebují čas, který nejde zkrátit přes noc.</li>
+</ol>
+<h2>Soutěž není jen o stavbě</h2>
+<p>Stejný přístup používáme u urbanistických studií. Pro studii proměny Čimic v Praze 8 jsme připravili ulice, náměstí a park v létě, v dešti i v zimě (<a href="/projekty/cimice-drahan">projekt Čimice – Drahaň</a>). Jak vizualizace pomáhají při jednání s obcí, popisuje článek <a href="/vizualizace-pro-projednani-zameru">vizualizace pro projednání záměru</a>.</p>
+<p>Chystáte soutěžní návrh? Pošlete nám soutěžní podmínky, model nebo výkresy a termín odevzdání. Ozveme se s návrhem pohledů a cenou. Orientační ceny najdete v článku <a href="/kolik-stoji-3d-vizualizace">kolik stojí 3D vizualizace</a>.</p>`
+},
+{
+slug: "animace-developerskeho-projektu",
+date: "2026-12-01",
+title: "Animace developerského projektu: k čemu slouží, jak vzniká a jak dlouhá má být",
+seo: "Animace developerského projektu: jak vzniká a k čemu slouží",
+desc: "Kdy se developerovi vyplatí animace nebo průlet projektem, jak dlouhé video připravit, z čeho vzniká a kde ho použít. S ukázkami z praxe studia Archivisual.",
+img: "work:2025_VGP_Porto_EXT_14_v01",
+tags: ["Developeři", "Animace"],
+faq: [
+  ["Jak dlouhá má být animace developerského projektu?", "Záleží na použití. Z naší zkušenosti stačí na sociální sítě 15 až 30 sekund, na web projektu a do prezentace pro investory obvykle 1 až 2 minuty. Kratší video lidé dokoukají častěji."],
+  ["Lze animaci udělat ze stejného modelu jako vizualizace?", "Ano. Animace vzniká ze stejné scény jako statické vizualizace, takže je výhodné objednat obojí najednou. Materiály, světlo a okolí připravujeme jen jednou."],
+  ["Co potřebujete jako podklad?", "Stejné podklady jako pro vizualizace: 3D model nebo výkresy, materiály, situaci s okolím a fotky pozemku. K tomu představu, kde se video použije a jak má být dlouhé."],
+],
+body: `
+<p class="lead">Animace developerského projektu je krátké video, které provede diváka stavbou a jejím okolím dřív, než se postaví. Hodí se tam, kde statický obrázek nestačí: u velkých areálů, u napojení na dopravu a okolí nebo u kampaní na sociálních sítích. Vzniká ze stejného 3D modelu jako vizualizace.</p>
+<h2>Kdy se animace vyplatí</h2>
+<ul>
+<li><b>Velký areál nebo obytný soubor.</b> Průlet ukáže celek, cesty a vazby mezi budovami lépe než sada obrázků.</li>
+<li><b>Prezentace pro investory, banku a nájemce.</b> Video vysvětlí projekt za minutu a dá se pustit na jednání i poslat dál.</li>
+<li><b>Web projektu a sociální sítě.</b> Krátké video zastaví pozornost a lidé ho sdílejí.</li>
+<li><b>Prodej bytů.</b> Průchod interiérem ukáže světlo a návaznost místností, které jeden záběr neukáže.</li>
+</ul>
+<h2>Ukázka: průmyslový park VGP v Portugalsku</h2>
+<p>Pro VGP jsme připravili animaci parku Vila Nova de Gaia u Porta. Video ukazuje haly v krajině, příjezdy a napojení na okolí, tedy to, co nájemce a investora zajímá nejvíc.</p>
+{{VIDEO:vgp-porto-vila-nova-de-gaia}}
+<p>Další logistické a průmyslové parky najdete v projektech <a href="/projekty/vgp-leipzig">VGP Leipzig</a>, <a href="/projekty/vgp-park-loures">VGP Park Loures</a> a <a href="/projekty/vgp-bilbao">VGP Bilbao</a>.</p>
+<h2>Jak dlouhé video připravit</h2>
+<p>Z naší zkušenosti platí:</p>
+<ul>
+<li><b>Sociální sítě:</b> 15 až 30 sekund, nejlepší záběry hned na začátku, čitelné i bez zvuku.</li>
+<li><b>Web projektu:</b> do 1 až 2 minut, klidnější tempo, prostor pro okolí a detaily.</li>
+<li><b>Prezentace a jednání:</b> delší verze s popisky, kterou lze zastavit a komentovat.</li>
+</ul>
+<p>Ze stejné animace obvykle připravíme víc střihů, například dlouhou verzi na web a krátkou na Instagram nebo LinkedIn.</p>
+{{VIDEO:interiery-pro-developery}}
+<h2>Jak animace vzniká</h2>
+<ol>
+<li><b>Scénář a trasa kamery.</b> Domluvíme, co má divák vidět a v jakém pořadí, a navrhneme dráhu kamery.</li>
+<li><b>Model a okolí.</b> Použijeme model z vizualizací a doplníme okolí tak, aby obstálo i v pohybu.</li>
+<li><b>Náhled v nízké kvalitě.</b> Ukážeme tempo a záběry dřív, než se začne počítat finální video.</li>
+<li><b>Výpočet a střih.</b> Finální snímky, barvy, hudba, popisky a logo projektu.</li>
+</ol>
+<p>Animace nemusí být jen o architektuře. U <a href="/projekty/scenografie">scénografie v Českém Krumlově</a> jsme ukázali několik nálad venkovního pódia od koncertu po plnou show.</p>
+{{VIDEO:scenografie-cesky-krumlov}}
+<h2>Co si připravit</h2>
+<ul>
+<li>3D model nebo výkresy a situaci s okolím,</li>
+<li>materiály fasády a představu o atmosféře,</li>
+<li>kde se video použije a jak má být dlouhé,</li>
+<li>termín spuštění kampaně nebo prezentace.</li>
+</ul>
+<p>Animaci se vyplatí objednat spolu s vizualizacemi, protože scénu připravujeme jen jednou. Jak plánovat vizualizace pro prodej, popisuje článek <a href="/vizualizace-pro-predprodej-bytu">vizualizace pro předprodej bytů</a>, průběh spolupráce článek <a href="/jak-probiha-tvorba-3d-vizualizace">jak probíhá tvorba 3D vizualizace</a>.</p>`
+},
+{
 slug: "vizualizace-pro-predprodej-bytu",
 date: "2026-11-30",
 title: "Vizualizace pro předprodej bytů: co potřebuje malý developerský projekt",

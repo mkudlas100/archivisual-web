@@ -4,6 +4,8 @@ export const NEW_POSTS = [
 {
 slug: "kolik-stoji-3d-vizualizace",
 date: "2026-10-27",
+updated: "2026-12-01",
+seo: "Kolik stojí 3D vizualizace: ceník 2026 a co ovlivňuje cenu",
 title: "Kolik stojí 3D vizualizace a co ovlivňuje cenu",
 desc: "Cena 3D vizualizace domu, bytu nebo developerského projektu závisí na podkladech, počtu pohledů, detailu a termínu. Přehled, co cenu ovlivňuje a jak získat přesnou nabídku.",
 img: "/img/studie/kosicka-006.jpg",
@@ -16,7 +18,13 @@ faq: [
 body: `
 <p class="lead">Exteriérový fotorealistický render u nás stojí 14 000 Kč za záběr, interiérový záběr 12 000 Kč a zákres do letecké fotografie 12 000 Kč (bez DPH). Konečná cena záleží hlavně na počtu záběrů, kvalitě podkladů a na tom, kolik je potřeba dopracovat okolí.</p>
 <h2>Orientační ceník</h2>
-<p>Níže najdete, co cenu nejvíc ovlivňuje a jak ji můžete snížit, aniž byste slevili z kvality.</p>
+<table><thead><tr><th>Služba</th><th>Cena bez DPH</th></tr></thead><tbody>
+<tr><td>Exteriérová fotorealistická vizualizace (1 záběr)</td><td>14 000 Kč</td></tr>
+<tr><td>Interiérová vizualizace (1 záběr)</td><td>12 000 Kč</td></tr>
+<tr><td>Zákres do letecké fotografie (1 záběr)</td><td>12 000 Kč</td></tr>
+<tr><td>Dopracování scény (zeleň, terén, okolí)</td><td>1 300 Kč za hodinu</td></tr>
+</tbody></table>
+<p>Přesnou cenu pošleme po zaslání podkladů. Níže najdete, co cenu nejvíc ovlivňuje a jak ji můžete snížit, aniž byste slevili z kvality.</p>
 <h2>Co ovlivňuje cenu vizualizace</h2>
 <h3>1. Podklady</h3>
 <p>Nejlevnější je začít z hotového 3D modelu, například z Archicadu nebo Revitu. Když máme jen 2D výkresy, musíme model nejdřív postavit. I hotový model často doplňujeme o detaily fasády, zábradlí, terén nebo okolí, aby obstál v detailním záběru.</p>
@@ -38,7 +46,7 @@ body: `
 {
 slug: "jak-probiha-tvorba-3d-vizualizace",
 date: "2026-10-27",
-updated: "2026-11-30",
+updated: "2026-12-01",
 seo: "Jak probíhá tvorba 3D vizualizace a jaké připravit podklady",
 title: "Jak probíhá tvorba 3D vizualizace a jaké podklady připravit",
 desc: "Od zaslání výkresů po hotové obrázky: jednotlivé kroky tvorby architektonické vizualizace a seznam podkladů, které nám ušetří čas.",
@@ -50,7 +58,9 @@ faq: [
   ["Dodáte i podklady pro tisk?", "Ano. Rozlišení domluvíme podle použití: web, sociální sítě, tištěná brožura nebo billboard."],
 ],
 body: `
-<p class="lead">Tvorba architektonické vizualizace má pět kroků: zadání a podklady, model, kamery a nálada, světlo s materiály a nakonec výpočet a postprodukce. Čím lepší podklady na začátku, tím rychleji a levněji je hotovo.</p>
+<p class="lead">Tvorba 3D vizualizace probíhá v pěti krocích: zadání a podklady, 3D model, výběr kamer a nálady, světlo s materiály a nakonec připomínky, výpočet a postprodukce. Na začátku stačí poslat výkresy nebo 3D model, materiály a fotky pozemku. Čím lepší podklady, tím rychleji a levněji je hotovo.</p>
+<p><b>Stručně, krok za krokem:</b></p>
+<ol><li><b>Zadání a podklady:</b> účel, počet pohledů, termín a cenová nabídka.</li><li><b>Model:</b> úprava dodaného modelu nebo stavba podle výkresů, terén a okolí.</li><li><b>Kamery a nálada:</b> náhledy záběrů a výběr denní doby a počasí.</li><li><b>Světlo, materiály a stafáž:</b> lidé, zeleň, auta a vybavení.</li><li><b>Připomínky, výpočet a postprodukce:</b> pracovní náhledy, finální render a doladění barev.</li></ol>
 <h2>1. Zadání a podklady</h2>
 <p>Nejdřív si ujasníme, k čemu vizualizace poslouží: soutěž, stavební řízení, prodejní kampaň, nebo web projektu. Podle toho volíme styl, detail a počet pohledů. Projdeme podklady, které máte, a pošleme cenovou nabídku.</p>
 <h3>Co nám pošlete</h3>

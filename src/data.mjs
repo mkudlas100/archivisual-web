@@ -113,7 +113,7 @@ export const CLIENTS = [
   ["Prosun", "https://www.prosun.cz/"], ["Centrum výzkumu Řež", "https://www.cvrez.cz/"], ["ÚJV Řež", "https://www.ujv.cz/"],
   ["Anfilov", "http://anfilov.cz/"], ["Studio Rema 93", "https://www.studiorema93.cz/"], ["Bogle Architects", "https://www.boglearchitects.com/"],
   ["Archum architekti", "https://www.archum.cz/"], ["OK Pyrus", "https://www.okpyrus.cz/"], ["JKH Architects", "https://jkhatelier.com/"], ["AREP", "https://www.arep.fr/"],
-  ["Living Solutions", ""], ["Cairepro", ""],
+  ["Living Solutions", ""], ["Cairepro", "https://www.cairepro.it/en/"],
 ];
 
 export const TESTIMONIALS = [
