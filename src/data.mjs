@@ -96,6 +96,7 @@ export const VIDEOS = [
   { id: "interiery-pro-developery", t: "Interiéry pro developerské projekty", m: "Archivisual · 2026 · video prezentace", p: null, home: true },
   { id: "scenografie-cesky-krumlov", t: "Scénografie – Český Krumlov", m: "Archivisual · 2023 · animace", p: "2023_Archivisual_Scenografie" },
   { id: "vgp-porto-vila-nova-de-gaia", t: "VGP Park Vila Nova de Gaia", m: "VGP · 2026 · animace", p: null },
+  { id: "lihovarska-lokomotiva", t: "Lokomotiva Libeň – animace", m: "Archivisual · 2026 · animace", p: "2020_Archivisual_Lihovarska", ar: "1/1" },
 ];
 export const SERVICES = [
   ["Exteriérové vizualizace", "Budovy a krajina ve všech fázích projektu, od soutěžního návrhu po prodejní kampaň. Hlídáme každý detail i denní dobu, která stavbě nejvíc sluší.", [["/portfolio#ext", "Ukázky exteriérů"], ["/studie/kosicka-courtyard", "Studie Košická Courtyard"]]],

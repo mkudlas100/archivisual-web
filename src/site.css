@@ -404,6 +404,8 @@ footer.site nav{display:flex;gap:10px 22px;flex-wrap:wrap}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(12px,1.6vw,24px)}
 .vid{margin:0}
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#17191B;object-fit:cover}
+.vid-ar{max-width:760px;width:100%;justify-self:center}
+.vid-ar video{aspect-ratio:var(--ar);object-fit:contain}
 .vid figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:var(--s-s)}
 .vid figcaption span{color:var(--mute)}
 .svc-vids{margin-top:20px}
