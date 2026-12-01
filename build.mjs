@@ -235,7 +235,7 @@ async function home() {
 <section class="hero wrap">
   <h1><span>Architektonické</span> <span>3D vizualizace</span> <span class="muted">a animace</span></h1>
   <div class="hero-row">
-    <p>${nb(`Jsme studio 3D vizualizací v Praze (Karlín) a vizualizace tvoříme od roku ${SITE.since}. Architektonické 3D vizualizace a animace ukážou, jak bude stavba vypadat, dřív než se postaví. Pracujeme pro developery, architekty a designéry.`)}</p>
+    <p>${nb(`Tvoříme 3D vizualizace a animace staveb od roku ${SITE.since}. Ukážeme, jak bude stavba vypadat, dřív než se postaví. Pracujeme pro developery, architekty a designéry z ateliéru v pražském Karlíně.`)}</p>
     <div class="hero-cta"><a class="btn solid" href="#kontakt">${CTA}</a><a class="btn" href="/portfolio">Prohlédnout portfolio</a></div>
   </div>
   <p class="facts"><span><b>Od roku ${SITE.since}</b> tvoříme vizualizace</span><span><b>Exteriéry, interiéry</b>, animace a letecké záběry</span><span><b>Praha 8</b> – Karlín</span></p>
