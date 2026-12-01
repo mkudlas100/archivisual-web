@@ -3,6 +3,14 @@
 const TO = "kontakt@archivisual.cz";
 const MAX_FILES_BYTES = 3 * 1024 * 1024; // limit těla funkce na Vercelu je 4,5 MB (base64 +33 %)
 
+// Náhodný řetězec od robota: jedno dlouhé „slovo“ bez mezer s mnoha přechody malé→velké písmeno (např. gkWnGLrxVBTxat).
+function isGibberish(s) {
+  const t = String(s || "").trim();
+  if (t.length < 10 || /\s/.test(t)) return false;
+  const flips = (t.match(/[a-z][A-Z]/g) || []).length;
+  return flips >= 3 && /^[A-Za-z]+$/.test(t);
+}
+
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 export default async function handler(req, res) {
@@ -18,8 +26,20 @@ export default async function handler(req, res) {
   const phone = String(b.phone || b["Telefon"] || "").trim().slice(0, 60);
   const service = String(b.service || b["Služba"] || "").trim().slice(0, 120);
   const message = String(b.message || b["Zpráva"] || "").trim().slice(0, 8000);
-  console.log("poptavka", JSON.stringify({ json: isJson, suspect, hasName: !!name, hasEmail: !!email, msgLen: message.length, files: Array.isArray(b.files) ? b.files.length : 0 }));
+  // Doba od načtení stránky do odeslání (posílá jen JS na webu); člověk formulář nevyplní za 3 s.
+  const ms = Number(b._ms);
+  const fast = Number.isFinite(ms) && ms > 0 && ms < 3000;
+  const junkName = isGibberish(name), junkMsg = isGibberish(message);
+  // Jistý spam: skryté pole vyplněné A zároveň náhodné znaky nebo bleskové odeslání.
+  const spam = suspect && (junkName || junkMsg || fast);
+  const flag = !spam && (suspect || junkName || junkMsg);
+  console.log("poptavka", JSON.stringify({ json: isJson, suspect, junkName, junkMsg, ms: Number.isFinite(ms) ? Math.round(ms) : null, spam, hasName: !!name, hasEmail: !!email, msgLen: message.length, files: Array.isArray(b.files) ? b.files.length : 0 }));
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) { console.warn("poptavka: chybí údaje"); return fail(400, "Vyplňte jméno, e-mail a zprávu."); }
+  if (spam) {
+    // Nemailujeme, robot dostane „úspěch“. Obsah zůstane v logu Vercelu pro případnou kontrolu.
+    console.warn("poptavka: spam zahozen", JSON.stringify({ name: name.slice(0, 80), email, message: message.slice(0, 200) }));
+    return isJson ? res.status(200).json({ ok: true }) : res.redirect(303, "/dekujeme");
+  }
 
   let attachments = [];
   if (Array.isArray(b.files)) {
@@ -46,7 +66,7 @@ ${attachments.length ? `<p style="font-family:Arial,sans-serif;color:#666">Pří
     body: JSON.stringify({
       from: process.env.MAIL_FROM || "Archivisual web <poptavka@archivisual.cz>",
       to: [TO], reply_to: email,
-      subject: `${suspect ? "[možná spam] " : ""}Archivisual – nová poptávka vizualizace: ${name}${service ? " (" + service + ")" : ""}`,
+      subject: `${flag ? "[možná spam] " : ""}Archivisual – nová poptávka vizualizace: ${name}${service ? " (" + service + ")" : ""}`,
       html, text, attachments: attachments.length ? attachments : undefined,
     }),
   });
